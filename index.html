@@ -36,37 +36,20 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 .hero::before{content:"";position:absolute;inset:0;z-index:0;background-image:radial-gradient(var(--dots) 1.5px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);pointer-events:none}
 .hero-inner{position:relative;z-index:1;width:min(100%,760px);margin:0 auto;display:flex;flex-direction:column;align-items:center}
 @keyframes spin{to{transform:rotate(360deg)}}
-.sorcery{position:relative;width:min(340px,88vw);aspect-ratio:1;display:grid;place-items:center;cursor:pointer;margin:-6px 0 -22px;-webkit-tap-highlight-color:transparent}
-.sorcery svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 55%,transparent));transition:filter .5s}
-.sorcery:hover svg,.sorcery:focus-visible svg{filter:drop-shadow(0 0 12px var(--accent2)) hue-rotate(35deg) brightness(1.1)}
-.sorcery svg *{transform-origin:170px 170px}
-.sorcery .fl{fill:none;stroke:var(--accent);stroke-linecap:round}
-.sorcery .rn path{fill:none;stroke:var(--accent2);stroke-width:2;stroke-linecap:round}
-.sorcery .hx{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linejoin:round}
-.sorcery .dot{fill:var(--accent2)}
-.sorcery .spark{fill:#fff;stroke:var(--accent2);stroke-width:1.5}
-.sorcery .pulse{fill:none;stroke:url(#gr);stroke-width:2;animation:pul 3.2s ease-in-out infinite}
-.sorcery .burst{fill:none;stroke:var(--accent2);stroke-width:3;opacity:0}
-.sorcery.cast .burst{animation:burst .9s ease-out}
-.sorcery.cast .portrait{animation:flash .9s ease-out}
-.cw{animation:spin 46s linear infinite}.ccw{animation:spin 30s linear infinite reverse}
-.comet{animation:spin 5s linear infinite}
-.orb1{animation:spin 7s linear infinite}.orb2{animation:spin 9s linear infinite reverse}.orb3{animation:spin 5s linear infinite}.orb4{animation:spin 11s linear infinite reverse}
-.spark{animation:tw 1.6s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.4}to{opacity:1}}
-@keyframes pul{50%{transform:scale(1.045);opacity:.55}}
-@keyframes burst{from{transform:scale(.6);opacity:.95}to{transform:scale(1.75);opacity:0}}
-@keyframes flash{30%{filter:brightness(1.35) saturate(1.3);transform:scale(1.05)}}
-.portrait{position:relative;z-index:1;width:52%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--accent),0 0 38px color-mix(in srgb,var(--accent2) 55%,transparent);transition:transform .4s}
-.sorcery:hover .portrait{transform:scale(1.04)}
 #petbtn{width:42px;height:42px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:1.25rem;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
 #petbtn:hover{transform:scale(1.12) rotate(-6deg)}
 .petwrap{position:relative}
-#petmenu{position:absolute;right:0;top:calc(100% + 14px);width:228px;padding:8px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;z-index:120}
+#petmenu{position:absolute;right:0;top:calc(100% + 14px);width:min(320px,calc(100vw - 24px));max-height:min(420px,70vh);overflow:auto;padding:8px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;z-index:120}
 #petmenu[hidden]{display:none}
+.pet-switch{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font:700 .78rem var(--font);cursor:pointer;text-align:left}.pet-switch b{margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--line);font-size:.7rem}.pet-switch[aria-checked=true] b{background:var(--accent);color:#fff}
 .pet-o{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 .68rem var(--font);cursor:pointer}
 .pet-o span{font-size:1.7rem;line-height:1.2}
 .pet-o:hover{background:var(--soft)}.pet-o[aria-checked=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.sorcery{position:relative;width:min(230px,70vw);aspect-ratio:1;display:grid;place-items:center;cursor:pointer;margin:6px 0 -2px;-webkit-tap-highlight-color:transparent}
+.sorcery canvas{position:absolute;left:50%;top:50%;width:360px;height:360px;transform:translate(-50%,-50%);pointer-events:none}
+.portrait{position:relative;z-index:1;width:78%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:4px solid var(--bg);box-shadow:0 0 0 2px #ffb703,0 0 30px rgba(255,150,40,.45);animation:glow 3.5s ease-in-out infinite alternate;transition:transform .4s}
+.sorcery:hover .portrait{transform:scale(1.05)}
+@keyframes glow{to{box-shadow:0 0 0 2px #ff8fab,0 0 44px rgba(255,100,150,.5)}}
 .eyebrow{margin:24px 0 2px;color:var(--accent);font-weight:700}
 .hero-title{margin:0;font-size:clamp(3rem,10vw,5.8rem);line-height:1;font-weight:800;letter-spacing:-.05em}
 .hero-title span{display:inline-block;transition:transform .3s cubic-bezier(.3,1.8,.5,1),color .2s}
@@ -109,6 +92,7 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 @media(max-width:820px){.feat-grid{grid-template-columns:repeat(2,1fr)}.media-row{grid-template-columns:1fr}}
 @media(max-width:640px){.contact-links{flex-direction:column;align-items:stretch;width:100%}.footer{flex-direction:column}.nav-content{gap:6px}.seg-b{width:30px}}
 @media(max-width:420px){.feat-grid{grid-template-columns:1fr}}
+@media(max-width:700px),(hover:none) and (pointer:coarse) and (max-width:900px){#cat,.petwrap{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -129,29 +113,11 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 </ul>
 </div></nav>
 <header class="hero"><div class="hero-inner">
-<div class="sorcery" id="sorcery" role="button" tabindex="0" aria-label="Cast a spell">
-<svg viewBox="0 0 340 340" aria-hidden="true">
-<defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent2)"/></linearGradient></defs>
-<g class="cw"><circle class="fl" cx="170" cy="170" r="166" stroke-width="1.4" stroke-dasharray="1 7"/></g>
-<circle class="fl comet" cx="170" cy="170" r="160" stroke="url(#gr)" stroke-width="3.5" stroke-dasharray="120 886"/>
-<circle class="fl" cx="170" cy="170" r="158" stroke-width=".8" opacity=".5"/>
-<circle class="fl" cx="170" cy="170" r="134" stroke-width=".8" opacity=".5"/>
-<g class="rn cw" id="runes"></g>
-<g class="ccw"><polygon class="hx" points="170,52 272,229 68,229"/><polygon class="hx" points="170,288 68,111 272,111"/>
-<circle class="dot" cx="170" cy="52" r="3.5"/><circle class="dot" cx="272" cy="229" r="3.5"/><circle class="dot" cx="68" cy="229" r="3.5"/><circle class="dot" cx="170" cy="288" r="3.5"/><circle class="dot" cx="68" cy="111" r="3.5"/><circle class="dot" cx="272" cy="111" r="3.5"/></g>
-<circle class="pulse" cx="170" cy="170" r="104"/>
-<g class="orb1"><circle class="spark" cx="170" cy="4" r="4"/></g>
-<g class="orb2"><circle class="spark" cx="170" cy="36" r="3" style="animation-delay:.4s"/></g>
-<g class="orb3"><circle class="spark" cx="170" cy="66" r="2.6" style="animation-delay:.8s"/></g>
-<g class="orb4"><circle class="spark" cx="170" cy="22" r="3.2" style="animation-delay:1.1s"/></g>
-<circle class="burst" cx="170" cy="170" r="100"/>
-</svg>
-<img src="GradPic.jpg" alt="Ansh Patel" class="portrait">
-</div>
+<div class="sorcery" id="sorcery" role="button" tabindex="0" aria-label="Light the sparklers"><canvas id="sp" width="720" height="720" aria-hidden="true"></canvas><img src="GradPic.jpg" alt="Ansh Patel" class="portrait"></div>
 <p class="eyebrow" id="greet">👋 Hey, I'm</p>
 <h1 class="hero-title" id="name" aria-label="Ansh Patel">Ansh Patel</h1>
 <p class="subtitle"><span id="role">Graduate Actuarial Analyst @ AXA UK</span><span class="caret" aria-hidden="true"></span></p>
-<p class="hero-intro">Check out the widgets in the top-right corner, and see if you can uncover a secret link hidden somewhere on this page. Click the magic circle, and choose a pet to follow you around.</p>
+<p class="hero-intro">Check out the widgets in the top-right corner, and see if you can uncover a secret link hidden somewhere on this page. Click my photo for fireworks, and pick a pet from the menu up top.</p>
 <div class="contact-links">
 <a href="tel:+4474401xxxxx"><span class="cl-icon" aria-hidden="true">📱</span><span class="cl-text"><small>Phone</small>+44 7440 1xxxxx</span></a>
 <a href="mailto:xxxxx@gmail.com"><span class="cl-icon" aria-hidden="true">✉️</span><span class="cl-text"><small>Email</small>xxxxx@gmail.com</span></a>
@@ -196,49 +162,100 @@ const bar=document.getElementById('bar');addEventListener('scroll',()=>{bar.styl
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(n=>io.observe(n));
 // ---- 3D tilt on widget cards ----
 document.querySelectorAll('.feat').forEach(c=>{c.addEventListener('pointermove',e=>{if(rm)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
-// ---- magic circle ----
-(()=>{const g=document.getElementById('runes'),NS='http://www.w3.org/2000/svg';let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
-for(let i=0;i<24;i++){const p=document.createElementNS(NS,'path');let d='M0,-9L0,9';if(rnd()>.35)d+=`M0,${-9+rnd()*7}L${5+rnd()*4},${-2+rnd()*5}`;if(rnd()>.35)d+=`M0,${1+rnd()*6}L${-(5+rnd()*4)},${6+rnd()*4}`;if(rnd()>.7)d+='M-4,-9L4,-9';p.setAttribute('d',d);p.setAttribute('transform',`translate(170 170) rotate(${i*15}) translate(0 -146)`);g.appendChild(p)}
-const sc=document.getElementById('sorcery'),cast=()=>{sc.classList.remove('cast');void sc.offsetWidth;sc.classList.add('cast');setTimeout(()=>sc.classList.remove('cast'),950)};
-sc.onclick=cast;sc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cast()}}})();
-// ---- pets ----
-(()=>{const pets=[
-{e:'👽',n:'Alien',s:['take me to your leader','beep boop','greetings, human','pew pew','nice planet']},
-{e:'🐈',n:'Cat',s:['meow','mrrp?','pet me','nya~','feed me','purr']},
-{e:'🐕',n:'Dog',s:['woof!','bark!','walkies?','good human','fetch?']},
-{e:'🦊',n:'Fox',s:['ring-ding?','sneaky…','yip!','chasing you']},
-{e:'🐰',n:'Rabbit',s:['hop hop','carrot?','boing','twitch twitch']},
-{e:'🐼',n:'Panda',s:['bamboo?','nom nom','sleepy…','hug?']},
-{e:'🦖',n:'Dino',s:['rawr!','tiny arms','extinct? no','stomp']},
-{e:'🐙',n:'Octopus',s:['blub','eight hugs','inky!','splash']},
+// ---- diwali sparklers around the photo ----
+(()=>{const sc=document.getElementById('sorcery'),cv=document.getElementById('sp'),c=cv.getContext('2d'),S=720,K=S/2,CX=K,CY=K,Rr=212;
+const pal=['#ffd23f','#ffb703','#ff8a3d','#ff5d8f','#ffffff'];let P=[],vis=true,last=performance.now(),pop=last+2500;
+const sp=[{a:0,w:2.1,c:'#ffd23f'},{a:2.1,w:-1.5,c:'#ff8a3d'},{a:4.2,w:1.0,c:'#ff5d8f'}];
+function add(x,y,vx,vy,life,sz,col,g){P.push({x,y,px:x,py:y,vx,vy,l:life,m:life,s:sz,c:col,g})}
+function burst(ang,n,pow){const x=CX+Math.cos(ang)*Rr,y=CY+Math.sin(ang)*Rr;for(let i=0;i<n;i++){const t=Math.random()*6.283,v=(.4+Math.random())*pow;add(x,y,Math.cos(t)*v,Math.sin(t)*v,.9+Math.random()*.7,2+Math.random()*2.4,pal[i%5],140)}}
+const cast=()=>{if(rm)return;for(let i=0;i<8;i++)burst(i*.785+Math.random()*.4,26,230)};
+sc.onclick=cast;sc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cast()}};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(sc);
+if(rm){c.fillStyle='#ffb703';sp.forEach(q=>{c.beginPath();c.arc(CX+Math.cos(q.a)*Rr,CY+Math.sin(q.a)*Rr,6,0,7);c.fill()});return}
+(function f(now){requestAnimationFrame(f);if(!vis||document.hidden){last=now;return}
+ const dt=Math.min(.05,(now-last)/1000);last=now;const dark=R.dataset.theme==='dark';
+ c.clearRect(0,0,S,S);c.globalCompositeOperation=dark?'lighter':'source-over';c.lineCap='round';
+ sp.forEach(q=>{q.a+=q.w*dt;const x=CX+Math.cos(q.a)*Rr,y=CY+Math.sin(q.a)*Rr,tg=q.a+(q.w>0?1.57:-1.57);
+  for(let i=0;i<5;i++){const t=Math.random()*6.283,v=40+Math.random()*190;add(x,y,Math.cos(t)*v+Math.cos(tg)*Math.abs(q.w)*-30,Math.sin(t)*v+Math.sin(tg)*Math.abs(q.w)*-30,.35+Math.random()*.55,1.4+Math.random()*2,Math.random()<.35?'#ffffff':q.c,260)}
+  c.shadowBlur=22;c.shadowColor=q.c;c.fillStyle='#fff';c.beginPath();c.arc(x,y,6.5,0,7);c.fill();c.shadowBlur=0});
+ if(now>pop){burst(Math.random()*6.283,16,150);pop=now+3500+Math.random()*3500}
+ P=P.filter(p=>p.l>0);
+ P.forEach(p=>{p.l-=dt;p.px=p.x;p.py=p.y;p.vy+=p.g*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=Math.max(0,p.l/p.m);c.globalAlpha=k;c.strokeStyle=p.c;c.lineWidth=p.s*(.4+k*.6);c.beginPath();c.moveTo(p.px,p.py);c.lineTo(p.x,p.y);c.stroke()});
+ c.globalAlpha=1;c.globalCompositeOperation='source-over'})(last)})();
+// ---- pets (disabled on phones) ----
+(()=>{if(matchMedia('(max-width:700px),(hover:none) and (pointer:coarse) and (max-width:900px)').matches)return;const pets=[
+{e:'👽',n:'Alien',s:['take me to your leader','beep boop','greetings, human','nice planet you have','pew pew','I come in peace','is this Earth?','probing this website…']},
+{e:'🐈',n:'Cat',s:['meow','mrrp?','pet me','nya~','feed me','purr','knocking this off the page','I was NOT chasing you']},
+{e:'🐕',n:'Dog',s:['woof!','bark!','walkies?','good human','fetch?','tail wag intensifies','who’s a good page?','squirrel?!']},
+{e:'🦊',n:'Fox',s:['ring-ding?','sneaky…','yip!','chasing you','what does the fox say?','tricksy','found you']},
+{e:'🐰',n:'Rabbit',s:['hop hop','carrot?','boing','twitch twitch','binky!','catch me if you can','nose wiggle']},
+{e:'🐼',n:'Panda',s:['bamboo?','nom nom','sleepy…','hug?','rolling over','snack time','so fluffy']},
+{e:'🦖',n:'Dino',s:['rawr!','tiny arms','extinct? no','stomp stomp','still here','meteor? what meteor','roarrr']},
+{e:'🐙',n:'Octopus',s:['blub','eight hugs','inky!','splash','three hearts','tentacle high-five','sea you later']},
+{e:'🦄',n:'Unicorn',s:['sparkle!','magic!','rainbow time','neigh','believe','glitter incoming','mythical']},
+{e:'🐉',n:'Dragon',s:['rawr 🔥','hoarding gold','fire!','toasty','smaug mode','I am the dragon','bow to me']},
+{e:'🐧',n:'Penguin',s:['waddle waddle','noot noot','slide!','fish?','cold in here','tuxedo ready','squawk']},
+{e:'🐸',n:'Frog',s:['ribbit','croak','hop!','fly snack?','lily pad?','ribbit ribbit','toad-ally cool']},
+{e:'🐵',n:'Monkey',s:['ooh ooh','banana?','ahh ahh','swinging by','monkey see…','cheeky','bananas!']},
+{e:'🦉',n:'Owl',s:['hoot','who?','whooo','wise one','night owl','stay curious','hoo goes there']},
+{e:'🐢',n:'Turtle',s:['slow and steady','…','shell yeah','taking my time','zoom (slowly)','I got here','turtle power']},
+{e:'🐝',n:'Bee',s:['bzzz','buzz buzz','honey?','pollinating','waggle dance','bee-lieve','sweet']},
+{e:'🦆',n:'Duck',s:['quack','quack quack','bread?','waddle','ducks in a row','pond?','quack attack']},
+{e:'🐻',n:'Bear',s:['grr','honey!','bear hug?','hibernating soon','roar','picnic basket?','bare necessities']},
+{e:'🦁',n:'Lion',s:['ROAR','king of the page','mane event','pride','fear me','nap time (20 hrs)','simba?']},
+{e:'🤖',n:'Robot',s:['beep','computing…','01001000 01101001','does not compute','I am not a robot','reboot?','error 404: pet not found']},
+{e:'👻',n:'Ghost',s:['boo!','woooo','spooky','I live here','haunting your cursor','phasing through','boo-tiful']},
+{e:'🦈',n:'Shark',s:['duh-dum','chomp','dun dun dun','fin-tastic','just browsing','shark week','fish?']},
+{e:'🐿️',n:'Squirrel',s:['nuts?','acorn!','zoom','squeak','stashing snacks','tail flick','found a nut']},
 {e:'🚫',n:'No pet',s:[]}];
+const react={'.feat':['ooh, a game!','play it!','try this one','high score?'],'.contact-links a':['say hi!','get in touch','good idea','networking!'],'.sorcery':['sparkly!','Happy Diwali ✨','photogenic','that’s Ansh'],'nav':['settings?','the menu','secret link here?'],'.quote':['dramatic','I am the Almighty Atomic']};
 const cat=document.getElementById('cat'),face=document.getElementById('catface'),say=document.getElementById('say'),btn=document.getElementById('petbtn'),menu=document.getElementById('petmenu');
-let cur=-1,saved=null;try{saved=localStorage.getItem('pet')}catch(e){}
-let tx=innerWidth*.7,ty=innerHeight*.6,x=-80,y=innerHeight*.6,idle=0,dir=1,lastMsg=0,tmr;
-function talk(t){say.textContent=t;say.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>say.classList.remove('on'),1500)}
-function setPet(i,hi){cur=i;const p=pets[i];btn.textContent=p.e;face.textContent=p.e;cat.hidden=!p.s.length;menu.querySelectorAll('.pet-o').forEach((o,j)=>o.setAttribute('aria-checked',j===i));try{localStorage.setItem('pet',p.n)}catch(e){}if(hi&&p.s.length){x=Math.min(x,tx);talk(p.s[0])}}
+const pick=a=>a[Math.random()*a.length|0];
+let cur=-1,saved=null,avoid=false;try{saved=localStorage.getItem('pet');avoid=localStorage.getItem('petavoid2')==='1'}catch(e){}
+let tx=innerWidth*.7,ty=innerHeight*.6,x=-80,y=innerHeight*.6,idle=0,dir=1,lastMsg=0,tmr,boxes=[];
+function talk(t){say.textContent=t;say.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>say.classList.remove('on'),1700)}
+function setPet(i,hi){cur=i;const p=pets[i];btn.textContent=p.e;face.textContent=p.e;cat.hidden=!p.s.length;menu.querySelectorAll('.pet-o').forEach((o,j)=>o.setAttribute('aria-checked',j===i));try{localStorage.setItem('pet',p.n)}catch(e){}if(hi&&p.s.length){talk(pick(p.s))}}
 pets.forEach((p,i)=>{const b=document.createElement('button');b.className='pet-o';b.setAttribute('role','menuitemradio');b.innerHTML=`<span aria-hidden="true">${p.e}</span>${p.n}`;b.onclick=()=>{setPet(i,true);close()};menu.appendChild(b)});
+const sw=document.createElement('button');sw.className='pet-switch';sw.setAttribute('role','menuitemcheckbox');
+function paintSw(){sw.setAttribute('aria-checked',avoid);sw.innerHTML='<span aria-hidden="true">🚧</span>Keep pets out of cards &amp; header<b>'+(avoid?'ON':'OFF')+'</b>'}
+sw.onclick=()=>{avoid=!avoid;try{localStorage.setItem('petavoid2',avoid?'1':'0')}catch(e){}paintSw();talk(avoid?'staying outside':'coming in!')};paintSw();menu.prepend(sw);
 function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}
 btn.onclick=e=>{e.stopPropagation();const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',o)};
 menu.onclick=e=>e.stopPropagation();addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'){close();btn.focus()}});
 let start=pets.findIndex(p=>p.n===saved);if(start<0)start=Math.random()*(pets.length-1)|0;setPet(start,false);
-setTimeout(()=>{if(!cat.hidden)talk(pets[cur].s[0])},1000);
+setTimeout(()=>{if(!cat.hidden)talk(pick(pets[cur].s))},1000);
+// ---- keep out of cards / header ----
+const SEL='nav,.card,.video-wrap,.quote,.contact-links a,.sorcery,.footer,#petmenu:not([hidden])',M=14;
+function refresh(){boxes=[...document.querySelectorAll(SEL)].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.bottom>-60&&r.top<innerHeight+60).map(r=>({l:r.left-M,r:r.right+M,t:r.top-M,b:r.bottom+M}))}
+const hit=(px,py)=>boxes.find(q=>px>q.l&&px<q.r&&py>q.t&&py<q.b);
+function exit(px,py,q){const d=[[px-q.l,q.l-1,py],[q.r-px,q.r+1,py],[py-q.t,px,q.t-1],[q.b-py,px,q.b+1]].sort((a,b)=>a[0]-b[0])[0];return d[0]===px-q.l||d[0]===q.r-px?[d[1],d[2]]:[d[1],d[2]]}
 if(rm){cat.style.transform=`translate(${innerWidth-80}px,${innerHeight-80}px)`}
 else{
- const track=(cx,cy)=>{tx=cx;ty=cy;idle=0};
- const opt={capture:true,passive:true};
+ const track=(cx,cy)=>{tx=cx;ty=cy;idle=0};const opt={capture:true,passive:true};
  addEventListener('pointermove',e=>track(e.clientX,e.clientY),opt);addEventListener('mousemove',e=>track(e.clientX,e.clientY),opt);
  addEventListener('pointerdown',e=>track(e.clientX,e.clientY),opt);addEventListener('touchmove',e=>{const t=e.touches[0];if(t)track(t.clientX,t.clientY)},opt);
+ let n=0;addEventListener('pointerover',e=>{if(cat.hidden||performance.now()-lastMsg<4000)return;for(const k in react){if(e.target.closest&&e.target.closest(k)){talk(pick(react[k]));lastMsg=performance.now();return}}},{passive:true});
+ setInterval(()=>{if(!cat.hidden&&!say.classList.contains('on')&&performance.now()-lastMsg>9000){talk(pick(pets[cur].s));lastMsg=performance.now()}},14000);
  (function f(now){
   if(!cat.hidden){
-   const gx=tx+(x<tx?-52:52),gy=ty-8,dx=gx-x,dy=gy-y,d=Math.hypot(dx,dy);
-   if(d>6){const sp=Math.min(14,.075*d+1.2);x+=dx/d*sp;y+=dy/d*sp;if(Math.abs(dx)>4)dir=dx>0?1:-1;idle=0}else idle++;
-   const run=d>40,bob=run?Math.sin(now/70)*4:0;
+   if(avoid&&(n++%3===0))refresh();
+   let gx=tx+(x<tx?-52:52),gy=ty-8;
+   if(avoid){let q=hit(tx,ty)||hit(gx,gy);if(q){[gx,gy]=exit(gx,gy,q)}
+    for(let i=0;i<3;i++){const h=hit(x,y);if(!h)break;[x,y]=exit(x,y,h)}}
+   const dx=gx-x,dy=gy-y,d=Math.hypot(dx,dy);let moved=false;
+   if(d>6){const sp=Math.min(14,.075*d+1.2),nx=x+dx/d*sp,ny=y+dy/d*sp;
+    if(!avoid||!hit(nx,ny)){x=nx;y=ny;moved=true}
+    else if(!hit(nx,y)&&Math.abs(dx)>2){x=nx;moved=true}
+    else if(!hit(x,ny)&&Math.abs(dy)>2){y=ny;moved=true}
+    else{const q=hit(nx,ny)||hit(x,y),up=q?(y-q.t<q.b-y):false,sy=up?-sp:sp;if(!hit(x,y+sy)){y+=sy;moved=true}}
+    if(moved&&Math.abs(dx)>4)dir=dx>0?1:-1;if(moved)idle=0;else idle++}
+   else idle++;
+   x=Math.max(0,Math.min(innerWidth,x));y=Math.max(10,Math.min(innerHeight-10,y));
+   const run=d>40&&moved,bob=run?Math.sin(now/70)*4:0;
    face.style.transform=`scaleX(${-dir}) rotate(${run?Math.sin(now/90)*6:0}deg)`;
    cat.style.transform=`translate(${x-20}px,${y-20+bob}px)`;
-   const lines=pets[cur].s;
-   if(idle===40&&now-lastMsg>2500){talk(lines[Math.random()*lines.length|0]);lastMsg=now}
-   if(idle>260&&!say.classList.contains('on'))talk('zzz…');
+   if(idle===40&&now-lastMsg>2500){talk(pick(pets[cur].s));lastMsg=now}
+   if(idle>300&&!say.classList.contains('on'))talk('zzz…');
   }
   requestAnimationFrame(f)})(0)}
 addEventListener('keydown',e=>{if(e.key==='c'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){setPet((cur+1)%(pets.length-1),true)}});
