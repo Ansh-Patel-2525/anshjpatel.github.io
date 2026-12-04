@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MZQSH9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050d1f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Dreidel - Ansh Patel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050d1f;
+      --navy: #0b1d3a;
+      --royal: #1e4fa8;
+      --ice: #cfe3ff;
+      --gold: #f2c46b;
+      --gold-light: #fbe6ae;
+      --text: #f4f7fd;
+      --muted: #96a9c9;
+      --border: rgba(207,227,255,.12);
+      --serif: "Frank Ruhl Libre", Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(52,110,214,.35), transparent 60%),
+        radial-gradient(ellipse at 100% 100%, rgba(30,79,168,.22), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      touch-action: manipulation;
+    }
+
+    button { font: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    input { font: inherit; font-size: 16px; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* ---------- Header ---------- */
+    .game-header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(5,13,31,.88);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .game-header-content, .container {
+      padding-left: max(5%, env(safe-area-inset-left));
+      padding-right: max(5%, env(safe-area-inset-right));
+    }
+    .game-header-content {
+      max-width: 1440px; min-height: 78px; margin: auto; padding-top: 14px; padding-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .brand-icon {
+      flex: 0 0 auto; width: 43px; height: 43px; display: grid; place-items: center;
+      border: 1px solid rgba(242,196,107,.4); border-radius: 13px;
+      background: linear-gradient(145deg, #234a8a, #0c1b33); color: var(--gold-light); font-size: 23px;
+    }
+    .game-header h1 { font-family: var(--serif); font-size: 1.3rem; letter-spacing: -.2px; font-weight: 900; }
+    .brand-subtitle { color: var(--muted); font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .header-links { display: flex; gap: 8px; align-items: center; }
+    .back-link {
+      padding: 10px 15px; border: 1px solid var(--border); border-radius: 10px; background: transparent;
+      color: #d6e0f0; text-decoration: none; font-size: .86rem; font-weight: 600; cursor: pointer; transition: .2s ease; white-space: nowrap;
+    }
+    .back-link:hover { color: var(--gold-light); border-color: rgba(242,196,107,.45); background: rgba(255,255,255,.04); }
+
+    /* ---------- Layout ---------- */
+    .container { max-width: 1240px; margin: auto; padding-top: 34px; padding-bottom: max(70px, env(safe-area-inset-bottom)); }
+    .page-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 26px; }
+    .eyebrow { color: var(--gold); font-size: .75rem; font-weight: 750; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px; }
+    .page-heading h2 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -.5px; font-weight: 900; }
+    .page-heading p { color: var(--muted); font-size: .95rem; margin-top: 9px; max-width: 460px; }
+
+    .menorah-wrap { flex: 0 0 auto; text-align: center; }
+    .menorah-wrap svg { display: block; width: clamp(200px, 26vw, 290px); height: auto; filter: drop-shadow(0 8px 22px rgba(242,196,107,.12)); }
+    .night { margin-top: 2px; color: var(--gold-light); font-family: var(--serif); font-weight: 700; font-size: .95rem; letter-spacing: .3px; }
+
+    .night-q { margin-top: 10px; color: var(--muted); font-size: .76rem; }
+    .night-picker { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 300px; margin: 6px auto 0; }
+    .night-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #2d4a7c; background: #0f2342; color: #dbe5f6;
+      font-weight: 750; font-size: .84rem; cursor: pointer; transition: background .2s, border-color .2s, transform .2s;
+    }
+    .night-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .night-btn.active { background: linear-gradient(135deg, #f7d78e, #d29f46); color: #2b1f08; border-color: transparent; }
+    .flame { opacity: 0; transition: opacity .9s ease; }
+    .flame.on { opacity: 1; }
+    .flame .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.5s ease-in-out infinite alternate; }
+    @keyframes flicker {
+      0% { transform: scale(1, 1) rotate(-1.5deg); }
+      50% { transform: scale(.94, 1.08) rotate(1deg); }
+      100% { transform: scale(1.04, .95) rotate(-.5deg); }
+    }
+
+    .panel {
+      padding: 22px;
+      background: linear-gradient(150deg, rgba(22,46,88,.94), rgba(10,26,52,.94));
+      border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 12px 35px rgba(0,0,0,.18);
+    }
+    .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .panel-heading h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; }
+    .mini-btn {
+      padding: 6px 11px; border: 1px solid var(--border); border-radius: 8px; background: transparent;
+      color: var(--muted); font-size: .76rem; font-weight: 650; cursor: pointer; transition: .2s;
+    }
+    .mini-btn:hover { color: var(--gold-light); border-color: rgba(242,196,107,.45); }
+
+    /* ---------- Setup ---------- */
+    #setup { max-width: 700px; }
+    .setup-block + .setup-block { margin-top: 24px; }
+    .setup-label { display: block; margin-bottom: 10px; color: var(--ice); font-size: .86rem; font-weight: 650; }
+    .setup-hint { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice {
+      min-width: 52px; min-height: 46px; padding: 9px 16px;
+      border: 1px solid #2d4a7c; border-radius: 10px; background: #0f2342; color: #dbe5f6;
+      font-weight: 750; cursor: pointer; transition: background .2s, border-color .2s, transform .2s;
+    }
+    .choice:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .choice.active { background: linear-gradient(135deg, #f7d78e, #d29f46); color: #2b1f08; border-color: transparent; }
+    .name-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin-top: 12px; }
+    .name-field {
+      display: flex; align-items: center; gap: 10px; min-width: 0; padding: 5px 5px 5px 10px;
+      border: 1px solid #2d4a7c; border-radius: 11px; background: #0a1a34;
+    }
+    .name-field:focus-within { border-color: var(--gold); }
+    .name-field input { flex: 1; min-width: 0; min-height: 40px; border: 0; outline: 0; background: transparent; color: var(--text); font-weight: 650; }
+    .name-field input::placeholder { color: #667ba0; }
+    .primary-btn {
+      width: 100%; min-height: 54px; margin-top: 26px; padding: 12px 16px; border: 0; border-radius: 12px; cursor: pointer;
+      background: linear-gradient(135deg, #f7d78e, #d29f46); color: #2b1f08;
+      font-size: 1rem; font-weight: 850; transition: transform .2s, filter .2s, opacity .2s;
+    }
+    .primary-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.08); }
+    .primary-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .secondary-btn {
+      width: 100%; min-height: 50px; margin-top: 10px; padding: 11px 16px; border: 1px solid #36568d; border-radius: 12px;
+      background: #0f2342; color: #dbe5f6; font-weight: 750; cursor: pointer; transition: .2s;
+    }
+    .secondary-btn:hover { border-color: var(--gold); }
+
+    details.rules { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    details.rules summary { cursor: pointer; color: var(--gold-light); font-weight: 700; font-size: .9rem; min-height: 32px; }
+    .rules-list { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
+    .rules-list li { display: flex; align-items: center; gap: 12px; color: #cdd9ee; font-size: .88rem; }
+    .heb {
+      flex: 0 0 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+      background: #0a1a34; border: 1px solid rgba(242,196,107,.35); color: var(--gold-light); font-size: 1.4rem; font-family: var(--serif);
+    }
+    .rules-note { margin-top: 12px; color: var(--muted); font-size: .82rem; }
+
+    /* ---------- Game ---------- */
+    #game { display: none; grid-template-columns: 310px minmax(0,1fr); gap: 22px; align-items: start; }
+    #game.show { display: grid; }
+    .side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .players { display: grid; gap: 9px; }
+    .player {
+      display: flex; align-items: center; gap: 12px; padding: 11px 13px;
+      border: 1px solid var(--border); border-radius: 13px; background: rgba(3,10,24,.32);
+      transition: border-color .25s, background .25s, opacity .25s, transform .25s;
+    }
+    .player.turn { border-color: var(--gold); background: rgba(242,196,107,.1); transform: translateX(3px); box-shadow: 0 0 0 1px rgba(242,196,107,.25); }
+    .player.out { opacity: .38; }
+    .avatar { flex: 0 0 auto; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #0a1a34; border: 1px solid var(--border); font-size: 1.3rem; }
+    .p-info { flex: 1; min-width: 0; }
+    .p-name { font-weight: 700; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-sub { color: var(--muted); font-size: .74rem; }
+    .p-gelt { font-weight: 800; color: var(--gold-light); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .p-gelt.bump { animation: bump .5s ease; }
+    @keyframes bump { 40% { transform: scale(1.35); color: #fff; } }
+
+    .stage {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 14px;
+      padding: clamp(14px, 3vw, 28px); border: 6px solid #223f70; border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 50% 62%, rgba(52,110,214,.42), transparent 66%),
+        linear-gradient(160deg, #123066, #0a1f45 70%, #071530);
+      box-shadow: inset 0 0 0 1px rgba(242,196,107,.35), inset 0 0 60px rgba(0,0,0,.25), 0 24px 70px rgba(0,0,0,.3);
+    }
+    .stage > * { position: relative; z-index: 1; }
+    .message {
+      width: 100%; min-height: 58px; display: flex; align-items: center; justify-content: center;
+      padding: 13px 18px; border: 1px solid rgba(242,196,107,.22); border-radius: 13px;
+      background: rgba(242,196,107,.07); color: #f0e0b4; font-weight: 650; font-size: .95rem; text-align: center;
+    }
+    .message.win { color: #8cf0c8; border-color: rgba(79,214,160,.35); background: rgba(79,214,160,.09); }
+    .message.lose { color: #ffa6a6; border-color: rgba(255,128,128,.35); background: rgba(255,128,128,.09); }
+
+    #dreidelCanvas { width: 100%; max-width: 340px; aspect-ratio: 340 / 380; cursor: pointer; }
+    #dreidelCanvas.disabled { cursor: default; }
+    .stage-side { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .pot {
+      display: flex; align-items: center; gap: 10px; padding: 8px 20px; border: 1px solid rgba(242,196,107,.45);
+      border-radius: 30px; background: rgba(0,0,0,.28); color: var(--gold-light); font-weight: 800;
+    }
+    .pot small { color: var(--muted); font-weight: 600; font-size: .75rem; }
+    .pot b { font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+    .pot.bump b { display: inline-block; animation: bump .5s ease; }
+    .result-chip {
+      min-height: 62px; display: flex; align-items: center; gap: 14px; padding: 8px 20px 8px 10px;
+      border: 1px solid rgba(242,196,107,.38); border-radius: 16px; background: rgba(0,0,0,.28);
+      opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s;
+    }
+    .result-chip.show { opacity: 1; transform: none; }
+    .result-chip .big { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: #0a1a34; color: var(--gold); font-size: 1.9rem; font-family: var(--serif); }
+    .result-chip strong { display: block; font-size: 1rem; }
+    .result-chip span { color: var(--muted); font-size: .82rem; }
+    .spin-btn { max-width: 340px; margin-top: 0; }
+    .game-actions { display: flex; gap: 8px; width: 100%; max-width: 340px; }
+    .game-actions .secondary-btn { flex: 1; margin-top: 0; min-height: 44px; padding: 8px 10px; font-size: .84rem; }
+
+    .log { list-style: none; display: grid; gap: 7px; max-height: 190px; overflow: auto; }
+    .log li { padding: 8px 11px; border-radius: 9px; background: rgba(3,10,24,.32); color: #c3d0e8; font-size: .82rem; }
+    .log li:first-child { color: var(--gold-light); }
+
+    /* ---------- Game over ---------- */
+    .overlay { position: fixed; inset: 0; z-index: 2000; display: none; place-items: center; padding: 20px; background: rgba(3,8,20,.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .overlay.show { display: grid; }
+    .modal {
+      width: min(100%, 420px); max-height: 100%; overflow: auto; padding: 30px 24px; text-align: center;
+      border: 1px solid rgba(242,196,107,.45); border-radius: 22px;
+      background: linear-gradient(150deg, #1a3a6e, #0a1a35); box-shadow: 0 30px 90px rgba(0,0,0,.5); animation: pop .4s ease;
+    }
+    @keyframes pop { from { opacity: 0; transform: scale(.92); } }
+    .modal .trophy { font-size: 3.2rem; }
+    .modal h3 { margin: 8px 0; font-family: var(--serif); font-size: 1.8rem; font-weight: 900; }
+    .modal p { color: var(--muted); }
+    .modal .primary-btn { margin-top: 22px; }
+
+    /* ---------- Fullscreen toast ---------- */
+    .fs-toast {
+      position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 1500; display: none; align-items: center; gap: 10px;
+      transform: translateX(-50%); padding: 8px 8px 8px 16px; border: 1px solid rgba(242,196,107,.5); border-radius: 14px;
+      background: rgba(10,26,52,.96); box-shadow: 0 10px 30px rgba(0,0,0,.4); font-size: .85rem; white-space: nowrap;
+    }
+    .fs-toast.show { display: flex; }
+    .fs-toast .go { padding: 9px 14px; border: 0; border-radius: 9px; background: linear-gradient(135deg, #f7d78e, #d29f46); color: #2b1f08; font-weight: 800; cursor: pointer; }
+    .fs-toast .x { padding: 9px 11px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 968px) {
+      #game.show { grid-template-columns: 1fr; }
+      .players { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      body.playing .heading-text { display: none; }
+      body.playing .page-heading { justify-content: center; margin-bottom: 14px; }
+      body.playing .menorah-wrap svg { width: 200px; }
+    }
+    @media (max-width: 600px) {
+      .game-header-content { padding-top: 10px; padding-bottom: 10px; padding-left: max(4%, env(safe-area-inset-left)); padding-right: max(4%, env(safe-area-inset-right)); min-height: 66px; gap: 8px; }
+      .container { padding-left: max(4%, env(safe-area-inset-left)); padding-right: max(4%, env(safe-area-inset-right)); padding-top: 22px; }
+      .brand { gap: 9px; }
+      .brand-icon { width: 37px; height: 37px; font-size: 20px; }
+      .game-header h1 { font-size: 1.1rem; }
+      .brand-subtitle { display: none; }
+      .header-links { gap: 6px; }
+      .back-link { padding: 9px 10px; font-size: .76rem; min-height: 40px; }
+      .fs-text { display: none; }
+      .page-heading { flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+      .menorah-wrap { align-self: center; }
+      .panel { padding: 17px; border-radius: 15px; }
+      .name-grid { grid-template-columns: 1fr; }
+      .stage { padding: 12px; border-width: 4px; border-radius: 17px; }
+      .players { grid-template-columns: 1fr; }
+      .fs-toast { white-space: normal; }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      .game-header-content { min-height: 46px; padding-top: 5px; padding-bottom: 5px; }
+      .brand-icon { width: 32px; height: 32px; font-size: 17px; border-radius: 10px; }
+      .brand-subtitle { display: none; }
+      .game-header h1 { font-size: 1rem; }
+      .back-link { padding: 6px 10px; font-size: .74rem; min-height: 34px; }
+      .fs-text { display: inline; }
+      .container { padding-top: 12px; padding-bottom: 16px; }
+      .page-heading { margin-bottom: 12px; gap: 14px; }
+      .page-heading h2 { font-size: 1.6rem; }
+      .menorah-wrap svg { width: 150px; }
+      body.playing .page-heading { display: none; }
+      #game.show { grid-template-columns: minmax(0,1fr) 250px; gap: 12px; }
+      .side { order: 2; gap: 10px; }
+      .side .panel { padding: 10px; border-radius: 13px; }
+      .log-panel { display: none; }
+      .panel-heading { margin-bottom: 8px; }
+      .players { grid-template-columns: 1fr; gap: 6px; max-height: calc(100dvh - 118px); overflow: auto; }
+      .player { padding: 6px 9px; gap: 9px; }
+      .avatar { width: 30px; height: 30px; font-size: 1rem; }
+      .stage {
+        display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-areas: "msg msg" "cv side";
+        gap: 8px 14px; align-items: center; justify-items: center; padding: 10px; border-width: 3px;
+      }
+      .message { grid-area: msg; min-height: 40px; padding: 7px 12px; font-size: .85rem; }
+      #dreidelCanvas { grid-area: cv; width: auto; max-width: none; height: min(340px, calc(100dvh - 130px)); }
+      .stage-side { grid-area: side; gap: 8px; }
+      .result-chip { min-height: 48px; padding: 5px 16px 5px 8px; }
+      .result-chip .big { width: 38px; height: 38px; font-size: 1.5rem; }
+      .primary-btn.spin-btn { min-height: 46px; margin-top: 0; }
+      .game-actions .secondary-btn { min-height: 38px; font-size: .78rem; }
+      .modal { padding: 18px; }
+      .modal .trophy { font-size: 2.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="game-header">
+    <div class="game-header-content">
+      <div class="brand">
+        <div class="brand-icon">🕎</div>
+        <div>
+          <h1>Dreidel</h1>
+          <div class="brand-subtitle">Spin for the gelt</div>
+        </div>
+      </div>
+
+      <nav class="header-links" aria-label="Main navigation">
+        <button class="back-link" id="fsBtn" type="button" aria-label="Toggle fullscreen" hidden><span aria-hidden="true">⛶</span><span class="fs-text" id="fsText"> Fullscreen</span></button>
+        <a href="widgets.html" class="back-link">← Widgets</a>
+        <a href="index.html" class="back-link">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <div class="heading-text">
+        <div class="eyebrow">Classic Hanukkah game</div>
+        <h2>Spin the dreidel.</h2>
+        <p>Play with friends on this device, take on bots, or mix both. Win the pot and finish with all the gelt.</p>
+      </div>
+      <div class="menorah-wrap">
+        <div id="menorah"></div>
+        <div class="night" id="nightLabel">Night 8 of 8</div>
+        <div class="night-q" id="nightQ">Which night is it?</div>
+        <div class="night-picker" id="nightPicker" role="group" aria-labelledby="nightQ"></div>
+      </div>
+    </div>
+
+    <!-- Setup -->
+    <section class="panel" id="setup" aria-label="Game setup">
+      <div class="panel-heading"><h3>Set up your table</h3></div>
+
+      <div class="setup-block">
+        <span class="setup-label" id="humansLabel">Players on this device</span>
+        <div class="choice-row" role="group" aria-labelledby="humansLabel" id="humanChoices"></div>
+        <div class="name-grid" id="nameGrid"></div>
+      </div>
+
+      <div class="setup-block">
+        <span class="setup-label" id="botsLabel">Bots to play against</span>
+        <div class="choice-row" role="group" aria-labelledby="botsLabel" id="botChoices"></div>
+        <p class="setup-hint" id="setupHint"></p>
+      </div>
+
+      <div class="setup-block">
+        <span class="setup-label" id="geltLabel">Starting gelt per player</span>
+        <div class="choice-row" role="group" aria-labelledby="geltLabel" id="geltChoices"></div>
+      </div>
+
+      <button class="primary-btn" id="startBtn" type="button">Start game</button>
+
+      <details class="rules">
+        <summary>How to play</summary>
+        <ul class="rules-list">
+          <li><span class="heb">נ</span><span><b>Nun</b> — nothing happens.</span></li>
+          <li><span class="heb">ג</span><span><b>Gimel</b> — take the whole pot.</span></li>
+          <li><span class="heb">ה</span><span><b>Hey</b> — take half the pot (rounded up).</span></li>
+          <li><span class="heb">ש</span><span><b>Shin</b> — put one gelt in the pot.</span></li>
+        </ul>
+        <p class="rules-note">Everyone puts 1 gelt in the pot to start. Whenever the pot is empty, everyone adds another. Run out of gelt and you're out. Last player standing wins. With friends, pass the device when it's their turn. Use the night buttons by the menorah to choose how many candles are lit.</p>
+      </details>
+    </section>
+
+    <!-- Game -->
+    <div id="game">
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-heading"><h3>Players</h3></div>
+          <div class="players" id="players"></div>
+        </section>
+        <section class="panel log-panel">
+          <div class="panel-heading"><h3>Recent moves</h3></div>
+          <ul class="log" id="log"></ul>
+        </section>
+      </aside>
+
+      <section aria-label="Dreidel table">
+        <div class="stage">
+          <div class="message" id="message" aria-live="polite"></div>
+
+          <canvas id="dreidelCanvas" aria-label="Spinning dreidel. Tap to spin when it's your turn."></canvas>
+
+          <div class="stage-side">
+            <div class="pot" id="potBox"><span aria-hidden="true">🪙</span><span><small>Pot</small><br><b id="potAmount">0</b></span></div>
+            <div class="result-chip" id="resultChip">
+              <div class="big" id="resultLetter">נ</div>
+              <div><strong id="resultName">Nun</strong><span id="resultText">Nothing happens</span></div>
+            </div>
+            <button class="primary-btn spin-btn" id="spinBtn" type="button" disabled>Spin the dreidel</button>
+            <div class="game-actions">
+              <button class="secondary-btn" id="endNowBtn" type="button">End game now</button>
+              <button class="secondary-btn" id="quitBtn" type="button">Back to setup</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="modal">
+      <div class="trophy" id="endIcon">🏆</div>
+      <h3 id="endTitle">Winner!</h3>
+      <p id="endText"></p>
+      <button class="primary-btn" id="rematchBtn" type="button">Rematch</button>
+      <button class="secondary-btn" id="againBtn" type="button">New table</button>
+    </div>
+  </div>
+
+  <div class="fs-toast" id="fsToast" role="region" aria-label="Fullscreen suggestion">
+    <span>Landscape? Play fullscreen.</span>
+    <button class="go" id="fsGo" type="button">Go fullscreen</button>
+    <button class="x" id="fsClose" type="button" aria-label="Dismiss">✕</button>
+  </div>
+
+  <script>
+    (() => {
+      const TAU = Math.PI * 2;
+      const FACES = [
+        { key: 'N', ch: 'נ', name: 'Nun',   text: 'Nothing happens' },
+        { key: 'G', ch: 'ג', name: 'Gimel', text: 'Take the whole pot' },
+        { key: 'H', ch: 'ה', name: 'Hey',   text: 'Take half the pot' },
+        { key: 'S', ch: 'ש', name: 'Shin',  text: 'Put one in the pot' }
+      ];
+      const BOT_POOL = [
+        { name: 'Bubbe', emoji: '🦊' }, { name: 'Zayde', emoji: '🐻' }, { name: 'Maya', emoji: '🐼' },
+        { name: 'Noam', emoji: '🦉' },  { name: 'Tali', emoji: '🐸' },  { name: 'Eli', emoji: '🐯' },
+        { name: 'Hannah', emoji: '🐨' }, { name: 'Levi', emoji: '🦁' }, { name: 'Sasha', emoji: '🐙' }, { name: 'Ari', emoji: '🦄' }
+      ];
+      const HUMAN_EMOJI = ['🕎', '🍩', '🎁', '🎲'];
+      const MAX_TOTAL = 8;
+
+      const $ = id => document.getElementById(id);
+      const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+      /* ================= Menorah ================= */
+      function buildMenorah() {
+        let cups = '', candles = '', flames = '', c = 0;
+        for (let i = 0; i < 9; i++) {
+          const cx = 30 + i * 35, sh = i === 4;
+          const cupTop = sh ? 88 : 118, cupBot = sh ? 100 : 130, ctop = sh ? 44 : 76, cbot = cupTop + 2;
+          cups += `<path d="M${cx - 9} ${cupTop}L${cx + 9} ${cupTop}L${cx + 5} ${cupBot}L${cx - 5} ${cupBot}Z" fill="url(#gold)"/>`;
+          candles += `<rect x="${cx - 5}" y="${ctop}" width="10" height="${cbot - ctop}" rx="2" fill="${sh ? '#ffffff' : (c % 2 ? '#8fc0ff' : '#e9f1ff')}"/>` +
+            `<rect x="${cx - 5}" y="${ctop}" width="3" height="${cbot - ctop}" rx="1.5" fill="rgba(255,255,255,.45)"/>` +
+            `<line x1="${cx}" y1="${ctop}" x2="${cx}" y2="${ctop - 5}" stroke="#2c2216" stroke-width="1.6"/>`;
+          flames += `<g class="flame${sh ? ' on' : ''}" data-c="${sh ? 's' : c}" transform="translate(${cx} ${ctop - 4})">` +
+            `<ellipse cy="-12" rx="17" ry="21" fill="url(#glow)"/>` +
+            `<path class="fl" style="animation-delay:${(i * 0.23).toFixed(2)}s" d="M0 -26C7 -14 8 -5 0 2C-8 -5 -7 -14 0 -26Z" fill="url(#flameGrad)"/></g>`;
+          if (!sh) c++;
+        }
+        $('menorah').innerHTML = `<svg viewBox="0 0 340 200" role="img" aria-label="Hanukkah menorah with nine candles">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6ae"/><stop offset=".5" stop-color="#d9a84a"/><stop offset="1" stop-color="#8a6522"/></linearGradient>
+            <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7530"/><stop offset=".45" stop-color="#fbe6ae"/><stop offset="1" stop-color="#8a6522"/></linearGradient>
+            <radialGradient id="flameGrad" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffc247"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="rgba(255,205,100,.55)"/><stop offset="1" stop-color="rgba(255,205,100,0)"/></radialGradient>
+          </defs>
+          <rect x="164" y="100" width="12" height="40" fill="url(#goldH)"/>
+          <rect x="164" y="138" width="12" height="40" fill="url(#goldH)"/>
+          <ellipse cx="170" cy="156" rx="12" ry="6" fill="url(#gold)"/>
+          <path d="M116 194Q170 156 224 194Z" fill="url(#gold)"/>
+          <rect x="14" y="130" width="312" height="9" rx="4.5" fill="url(#gold)"/>
+          ${cups}${candles}${flames}
+        </svg>`;
+      }
+      function setMenorah(n, label) {
+        document.querySelectorAll('#menorah .flame').forEach(f => {
+          const k = f.dataset.c;
+          f.classList.toggle('on', k === 's' || Number(k) >= 8 - n);
+        });
+        $('nightLabel').textContent = label;
+      }
+      buildMenorah();
+      let night = 8;
+      function setNight(n) {
+        night = n;
+        setMenorah(n, `Night ${n} of 8`);
+        document.querySelectorAll('#nightPicker .night-btn').forEach(b => {
+          const on = Number(b.textContent) === n;
+          b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
+        });
+      }
+      for (let n = 1; n <= 8; n++) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'night-btn'; b.textContent = n;
+        b.setAttribute('aria-label', `Night ${n}: light ${n} candle${n > 1 ? 's' : ''}`);
+        b.onclick = () => setNight(n);
+        $('nightPicker').appendChild(b);
+      }
+      setNight(8);
+
+      /* ================= Setup state ================= */
+      let humanCount = 1, botCount = 3, startGelt = 10;
+      const names = ['', '', '', ''];
+
+      function choiceRow(el, values, active, onPick) {
+        el.innerHTML = '';
+        values.forEach(v => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'choice' + (v === active ? ' active' : '');
+          b.textContent = v; b.setAttribute('aria-pressed', v === active);
+          b.onclick = () => onPick(v);
+          el.appendChild(b);
+        });
+      }
+      function renderNames() {
+        $('nameGrid').innerHTML = Array.from({ length: humanCount }, (_, i) => `
+          <label class="name-field"><span aria-hidden="true">${HUMAN_EMOJI[i]}</span>
+            <input type="text" maxlength="12" data-i="${i}" placeholder="Player ${i + 1}" value="${esc(names[i])}" autocomplete="off" autocapitalize="words" aria-label="Name for player ${i + 1}">
+          </label>`).join('');
+        $('nameGrid').querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { names[inp.dataset.i] = inp.value; }));
+      }
+      function renderSetup(rebuildNames = true) {
+        const maxBots = Math.min(6, MAX_TOTAL - humanCount);
+        if (botCount > maxBots) botCount = maxBots;
+        choiceRow($('humanChoices'), [1, 2, 3, 4], humanCount, v => { humanCount = v; renderSetup(); });
+        choiceRow($('botChoices'), Array.from({ length: maxBots + 1 }, (_, i) => i), botCount, v => { botCount = v; renderSetup(false); });
+        choiceRow($('geltChoices'), [10, 15, 20], startGelt, v => { startGelt = v; renderSetup(false); });
+        if (rebuildNames) renderNames();
+        const total = humanCount + botCount;
+        $('startBtn').disabled = total < 2;
+        $('setupHint').textContent = total < 2 ? 'Add a friend or at least one bot to start.' : `${total} players at the table.`;
+      }
+      renderSetup();
+
+      /* ================= Dreidel drawing ================= */
+      const canvas = $('dreidelCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 340, H = 380;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      let theta = 0, animId = 0;
+
+      const shade = (rgb, f) => `rgb(${Math.min(255, rgb[0] * f) | 0},${Math.min(255, rgb[1] * f) | 0},${Math.min(255, rgb[2] * f) | 0})`;
+
+      function drawDreidel(th, tilt, dx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const S = 108, R = S / Math.SQRT2;
+        const yTipBase = -62, yTop = -162, yCap = -178, yHandle = -228;
+
+        ctx.save();
+        ctx.translate(W / 2 + dx, 347);
+        ctx.fillStyle = 'rgba(0,0,0,.38)';
+        ctx.beginPath(); ctx.ellipse(0, 0, 58 + Math.abs(tilt) * 90, 9, 0, 0, TAU); ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(W / 2 + dx, 345);
+        ctx.rotate(tilt);
+
+        const hg = ctx.createLinearGradient(-8, 0, 8, 0);
+        hg.addColorStop(0, '#9a7a3a'); hg.addColorStop(.45, '#f6dc9a'); hg.addColorStop(1, '#8b6a2d');
+        ctx.fillStyle = hg;
+        ctx.fillRect(-7, yHandle, 14, yCap - yHandle + 2);
+        ctx.beginPath(); ctx.ellipse(0, yHandle, 7, 3, 0, 0, TAU); ctx.fillStyle = '#fbe6ae'; ctx.fill();
+
+        for (let k = 0; k < 4; k++) {
+          const a = th + k * Math.PI / 2;
+          const c = Math.cos(a);
+          if (c <= 0.001) continue;
+          const x1 = R * Math.sin(a - Math.PI / 4);
+          const x2 = R * Math.sin(a + Math.PI / 4);
+          const fx = (S / 2) * Math.sin(a);
+          const lit = 0.42 + 0.7 * c;
+          const fw = Math.abs(x2 - x1), fl = Math.min(x1, x2);
+
+          ctx.beginPath(); ctx.moveTo(x1, yTipBase); ctx.lineTo(x2, yTipBase); ctx.lineTo(0, 0); ctx.closePath();
+          ctx.fillStyle = shade([22, 58, 128], lit * 0.9); ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1; ctx.stroke();
+
+          ctx.beginPath(); ctx.moveTo(x1, yTop); ctx.lineTo(x2, yTop); ctx.lineTo(x2 * .12, yCap); ctx.lineTo(x1 * .12, yCap); ctx.closePath();
+          ctx.fillStyle = shade([40, 92, 180], lit * 0.95); ctx.fill(); ctx.stroke();
+
+          const g = ctx.createLinearGradient(x1, 0, x2, 0);
+          g.addColorStop(0, shade([36, 88, 178], lit * 0.9));
+          g.addColorStop(.5, shade([56, 118, 214], lit * 1.12));
+          g.addColorStop(1, shade([30, 76, 158], lit * 0.85));
+          ctx.fillStyle = g; ctx.fillRect(fl, yTop, fw, yTipBase - yTop);
+          ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.strokeRect(fl, yTop, fw, yTipBase - yTop);
+
+          ctx.fillStyle = `rgba(242,196,107,${.35 + .5 * c})`;
+          ctx.fillRect(fl, yTop, fw, 4); ctx.fillRect(fl, yTipBase - 4, fw, 4);
+
+          ctx.save();
+          ctx.translate(fx, (yTop + yTipBase) / 2 + 4);
+          ctx.scale(Math.max(c, 0.02), 1);
+          ctx.globalAlpha = Math.min(1, c * 1.6);
+          ctx.fillStyle = '#fbe6ae';
+          ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 5;
+          ctx.font = '700 62px "Frank Ruhl Libre", "David", "Times New Roman", serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(FACES[k].ch, 0, 0);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function animateSpin(faceIndex, dur) {
+        return new Promise(resolve => {
+          const my = ++animId;
+          const th0 = theta;
+          const turns = Math.round((dur / 3400) * (7 + Math.random() * 3)) + 2;
+          const base = th0 + turns * TAU;
+          const kq = faceIndex * Math.PI / 2;
+          const target = Math.ceil((base + kq) / TAU) * TAU - kq;
+          const t0 = performance.now();
+          const phase0 = Math.random() * TAU;
+
+          const frame = now => {
+            if (my !== animId) { resolve(); return; }
+            const t = Math.min(1, (now - t0) / dur);
+            const e = 1 - Math.pow(1 - t, 3);
+            theta = th0 + (target - th0) * e;
+            const w = Math.min(1, Math.max(0, (t - 0.45) / 0.55));
+            const amp = 0.3 * Math.sin(Math.PI * w) * (1 - 0.4 * w);
+            const ph = phase0 + (now - t0) / 1000 * (7 + 6 * t);
+            drawDreidel(theta, amp * Math.sin(ph) + 0.015 * Math.sin(ph * 0.5) * (1 - t), amp * 42 * Math.cos(ph));
+            if (t < 1) requestAnimationFrame(frame);
+            else { theta = ((target % TAU) + TAU) % TAU; drawDreidel(theta, 0, 0); resolve(); }
+          };
+          requestAnimationFrame(frame);
+        });
+      }
+
+      /* ================= Game state ================= */
+      let players = [], pot = 0, cur = 0, busy = false, over = false, gameId = 0, rounds = 0;
+      const active = () => players.filter(p => !p.out);
+      const noHumansLeft = () => !players.some(p => p.human && !p.out);
+
+      function setMsg(text, type = '') { const m = $('message'); m.textContent = text; m.className = 'message ' + type; }
+      function addLog(text) {
+        const li = document.createElement('li'); li.textContent = text;
+        const log = $('log'); log.prepend(li);
+        while (log.children.length > 8) log.lastChild.remove();
+      }
+      function bumpPot() { const b = $('potBox'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+      function render(bumped = []) {
+        $('potAmount').textContent = pot;
+        $('players').innerHTML = players.map((p, i) => `
+          <div class="player ${i === cur && !p.out && !over ? 'turn' : ''} ${p.out ? 'out' : ''}">
+            <div class="avatar" aria-hidden="true">${p.emoji}</div>
+            <div class="p-info">
+              <div class="p-name">${esc(p.name)}</div>
+              <div class="p-sub">${p.out ? 'Out of gelt' : (i === cur && !over ? 'Spinning…' : (p.human ? 'Player' : 'Bot'))}</div>
+            </div>
+            <div class="p-gelt ${bumped.includes(i) ? 'bump' : ''}">🪙 ${p.gelt}</div>
+          </div>`).join('');
+      }
+      function showSetup() {
+        gameId++; animId++; busy = false; over = false;
+        $('overlay').classList.remove('show');
+        $('game').classList.remove('show');
+        $('setup').style.display = '';
+        document.body.classList.remove('playing');
+      }
+
+      function startGame() {
+        gameId++; animId++;
+        const used = new Set();
+        const uniq = n => { let out = n, k = 2; while (used.has(out.toLowerCase())) out = `${n} ${k++}`; used.add(out.toLowerCase()); return out; };
+        const hums = Array.from({ length: humanCount }, (_, i) => ({
+          name: uniq((names[i] || '').trim() || `Player ${i + 1}`), emoji: HUMAN_EMOJI[i], gelt: startGelt, out: false, human: true
+        }));
+        const bots = shuffle(BOT_POOL).filter(b => !used.has(b.name.toLowerCase())).slice(0, botCount)
+          .map(b => (used.add(b.name.toLowerCase()), { name: b.name, emoji: b.emoji, gelt: startGelt, out: false, human: false }));
+        players = shuffle(hums.concat(bots));
+        pot = 0; cur = 0; busy = false; over = false; theta = 0; rounds = 0;
+        $('log').innerHTML = '';
+        $('resultChip').classList.remove('show');
+        $('setup').style.display = 'none';
+        $('game').classList.add('show');
+        $('overlay').classList.remove('show');
+        document.body.classList.add('playing');
+        drawDreidel(0, 0, 0);
+        ante('Everyone puts 1 gelt in the pot.');
+        render();
+        if (!checkWin()) beginTurn();
+        window.scrollTo({ top: 0 });
+      }
+
+      function ante(note) {
+        players.forEach(p => {
+          if (p.out) return;
+          if (p.gelt < 1) { p.out = true; addLog(`${p.name} can't ante and is out.`); return; }
+          p.gelt--; pot++;
+        });
+        rounds++;
+        if (note) addLog(note);
+        bumpPot();
+      }
+
+      function showEnd(ws, early) {
+        over = true; busy = true;
+        $('spinBtn').disabled = true; canvas.classList.add('disabled');
+        render();
+        const w = ws[0];
+        const tie = ws.length > 1;
+        const total = w ? (early ? w.gelt : w.gelt + pot) : 0;
+        const humanWon = ws.some(x => x.human);
+        $('endIcon').textContent = tie ? '🤝' : (w ? (w.human ? '🏆' : w.emoji) : '🤝');
+        $('endTitle').textContent = tie ? "It's a tie!" : (w ? `${w.name} wins!` : 'No winner');
+        $('endText').textContent = !w ? '' : tie
+          ? `${ws.map(x => x.name).join(' & ')} tied with ${w.gelt} gelt each.`
+          : (humanWon ? `Finished with ${total} gelt. Mazel tov!` : 'The bots took this one — fancy a rematch?');
+        setMsg(tie ? `Tie between ${ws.map(x => x.name).join(' & ')}!` : (w ? `${w.name} ${early ? 'leads with' : 'takes all'} ${early ? w.gelt + ' gelt!' : 'the gelt!'}` : 'Game over.'), humanWon ? 'win' : 'lose');
+        setTimeout(() => { if (over) $('overlay').classList.add('show'); }, 900);
+      }
+
+      function checkWin() {
+        const left = active();
+        if (left.length > 1) return false;
+        showEnd(left, false);
+        return true;
+      }
+
+      function endNow() {
+        if (over) return;
+        if (!confirm('End the game now? The player with the most gelt wins.')) return;
+        gameId++; animId++;
+        drawDreidel(theta, 0, 0);
+        const max = Math.max(...active().map(p => p.gelt));
+        showEnd(active().filter(p => p.gelt === max), true);
+      }
+
+      function nextPlayer() { do { cur = (cur + 1) % players.length; } while (players[cur].out); }
+
+      async function beginTurn() {
+        if (over) return;
+        const id = gameId, p = players[cur];
+        render();
+        if (p.human) {
+          const multi = players.filter(x => x.human).length > 1;
+          setMsg(multi ? `${p.name}, it's your turn — spin!` : 'Your turn — spin the dreidel!');
+          $('spinBtn').textContent = multi ? `Spin, ${p.name}` : 'Spin the dreidel';
+          $('spinBtn').disabled = false; canvas.classList.remove('disabled');
+        } else {
+          $('spinBtn').disabled = true; canvas.classList.add('disabled');
+          setMsg(`${p.name} is spinning…`);
+          await sleep(noHumansLeft() ? 250 : 700);
+          if (id !== gameId || over) return;
+          await takeSpin(noHumansLeft() ? 900 : 2400);
+        }
+      }
+
+      async function takeSpin(dur) {
+        if (busy || over) return;
+        busy = true;
+        const id = gameId;
+        $('spinBtn').disabled = true; canvas.classList.add('disabled');
+        $('resultChip').classList.remove('show');
+        const p = players[cur];
+        const faceIdx = Math.floor(Math.random() * 4);
+        await animateSpin(faceIdx, dur);
+        if (id !== gameId) return;
+
+        const f = FACES[faceIdx];
+        $('resultLetter').textContent = f.ch; $('resultName').textContent = f.name; $('resultText').textContent = f.text;
+        $('resultChip').classList.add('show');
+
+        let line;
+        if (f.key === 'N') line = `${p.name} spun Nun — nothing happens.`;
+        else if (f.key === 'G') { line = `${p.name} spun Gimel and took ${pot} gelt!`; p.gelt += pot; pot = 0; }
+        else if (f.key === 'H') { const take = Math.ceil(pot / 2); p.gelt += take; pot -= take; line = `${p.name} spun Hey and took ${take} gelt.`; }
+        else { p.gelt--; pot++; line = `${p.name} spun Shin and put in 1 gelt.`; }
+        addLog(line);
+        setMsg(line, p.human && (f.key === 'G' || f.key === 'H') ? 'win' : (p.human && f.key === 'S' ? 'lose' : ''));
+        bumpPot();
+        if (p.gelt <= 0) { p.out = true; addLog(`${p.name} is out of gelt!`); }
+        render([cur]);
+
+        await sleep(noHumansLeft() ? 500 : 1300);
+        if (id !== gameId) return;
+
+        if (pot === 0 && active().length > 1) {
+          ante('The pot is empty — everyone adds 1 gelt.');
+          render(players.map((_, i) => i));
+          await sleep(noHumansLeft() ? 300 : 900);
+          if (id !== gameId) return;
+        }
+        busy = false;
+        if (checkWin()) return;
+        nextPlayer();
+        beginTurn();
+      }
+
+      /* ================= Events ================= */
+      const humanTurn = () => players[cur] && players[cur].human && !$('spinBtn').disabled;
+      $('startBtn').addEventListener('click', startGame);
+      $('spinBtn').addEventListener('click', () => { if (humanTurn()) takeSpin(3400); });
+      canvas.addEventListener('click', () => { if (humanTurn()) takeSpin(3400); });
+      $('rematchBtn').addEventListener('click', startGame);
+      $('againBtn').addEventListener('click', showSetup);
+      $('endNowBtn').addEventListener('click', endNow);
+      $('quitBtn').addEventListener('click', () => { if (over || confirm('Leave this game and set up a new table?')) showSetup(); });
+
+      /* ================= Fullscreen ================= */
+      const root = document.documentElement;
+      const reqFs = root.requestFullscreen || root.webkitRequestFullscreen;
+      const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+      const fsSupported = !!(reqFs && exitFs);
+      const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+      let toastDismissed = false;
+
+      async function toggleFs() {
+        try { if (isFs()) await exitFs.call(document); else await reqFs.call(root); } catch (e) { /* ignored */ }
+      }
+      function syncFs() {
+        $('fsText').textContent = isFs() ? ' Exit' : ' Fullscreen';
+        const landscape = matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+        const touch = matchMedia('(pointer: coarse)').matches;
+        $('fsToast').classList.toggle('show', fsSupported && landscape && touch && !isFs() && !toastDismissed);
+      }
+      if (fsSupported) {
+        $('fsBtn').hidden = false;
+        $('fsBtn').addEventListener('click', toggleFs);
+        $('fsGo').addEventListener('click', toggleFs);
+        $('fsClose').addEventListener('click', () => { toastDismissed = true; syncFs(); });
+        ['fullscreenchange', 'webkitfullscreenchange', 'resize', 'orientationchange'].forEach(ev =>
+          (ev.includes('fullscreen') ? document : window).addEventListener(ev, syncFs));
+        syncFs();
+      }
+
+      drawDreidel(0, 0, 0);
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('700 62px "Frank Ruhl Libre"', 'נגהש').then(() => { if (!busy) drawDreidel(theta, 0, 0); }).catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1213,6 +1213,21 @@
 
           </a>
 
+          <a href="dreidel.html" class="widget-link-card">
+
+            <span class="widget-icon" aria-hidden="true">🕎</span>
+
+            <span class="widget-copy">
+
+              <h3>Dreidel</h3>
+
+              <p>Spin to win the gelt against bots.</p>
+
+            </span>
+
+            <span class="widget-arrow" aria-hidden="true">→</span>
+
+          </a>
 
 
           <a href="guess.html" class="widget-link-card">
@@ -1712,6 +1727,23 @@
       const sections = [...document.querySelectorAll(".widget-section")];
 
       const cards = [...document.querySelectorAll(".widget-link-card")];
+
+      // Automatically sort games and tools alphabetically
+      document.querySelectorAll(".widget-section").forEach((section) => {
+        const grid = section.querySelector(".widgets-grid");
+      
+        const sortedCards = [...grid.querySelectorAll(".widget-link-card")]
+          .sort((a, b) => {
+            const nameA = a.querySelector("h3").textContent.trim();
+            const nameB = b.querySelector("h3").textContent.trim();
+      
+            return nameA.localeCompare(nameB, undefined, {
+              sensitivity: "base"
+            });
+          });
+      
+        sortedCards.forEach((card) => grid.appendChild(card));
+      });
 
 
 
