@@ -262,6 +262,6 @@ addEventListener('keydown',e=>{if(e.key==='c'&&!/INPUT|TEXTAREA/.test(document.a
 })();
 </script>
 <script src="rating.js"></script>
-<script src="terminal.js"></script>
+<script>/* Terminal is desktop-only: not loaded on phones */if(!matchMedia('(max-width:700px),(hover:none) and (pointer:coarse) and (max-width:900px)').matches)document.write('<script src="terminal.js"><\/script>');</script>
 </body>
 </html>
