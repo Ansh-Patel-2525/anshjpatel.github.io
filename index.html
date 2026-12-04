@@ -89,6 +89,21 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 #cat b{display:inline-block;transition:transform .2s}
 #say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.6);padding:3px 9px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:700 .75rem var(--font);white-space:nowrap;opacity:0;transition:.2s}
 #say.on{opacity:1;transform:translateX(-50%) scale(1)}
+/* ---- speech bubble next to photo ---- */
+.thought{position:absolute;z-index:3;left:calc(100% + 6px);top:6%;width:210px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font:700 .82rem/1.4 var(--font);text-align:left;pointer-events:none;transition:opacity .35s,transform .35s}
+.thought::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.thought small{display:block;margin-bottom:3px;color:var(--accent);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
+.thought.swap{opacity:0;transform:translateY(6px) scale(.97)}
+.dots{display:inline-flex;gap:3px;margin-left:5px;vertical-align:middle}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:dotbounce 1.2s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dotbounce{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+@media(max-width:820px){
+.sorcery{margin-bottom:34px}
+.thought{left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:min(260px,86vw);text-align:center}
+.thought.swap{transform:translateX(-50%) translateY(6px) scale(.97)}
+.thought::before{left:calc(50% - 6px);top:-7px;border-left:1px solid var(--line);border-top:1px solid var(--line);border-bottom:0}
+}
 @media(max-width:820px){.feat-grid{grid-template-columns:repeat(2,1fr)}.media-row{grid-template-columns:1fr}}
 @media(max-width:640px){.contact-links{flex-direction:column;align-items:stretch;width:100%}.footer{flex-direction:column}.nav-content{gap:6px}.seg-b{width:30px}}
 @media(max-width:420px){.feat-grid{grid-template-columns:1fr}}
@@ -113,11 +128,11 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 </ul>
 </div></nav>
 <header class="hero"><div class="hero-inner">
-<div class="sorcery" id="sorcery" role="button" tabindex="0" aria-label="Light the sparklers"><canvas id="sp" width="720" height="720" aria-hidden="true"></canvas><img src="GradPic.jpg" alt="Ansh Patel" class="portrait"></div>
+<div class="sorcery" id="sorcery" role="button" tabindex="0" aria-label="Light the sparklers"><canvas id="sp" width="720" height="720" aria-hidden="true"></canvas><img src="GradPic.jpg" alt="Ansh Patel" class="portrait"><div class="thought" id="thought" aria-hidden="true"><small>currently</small><span id="thoughtTxt"></span><span class="dots"><i></i><i></i><i></i></span></div></div>
 <p class="eyebrow" id="greet">👋 Hey, I'm</p>
 <h1 class="hero-title" id="name" aria-label="Ansh Patel">Ansh Patel</h1>
 <p class="subtitle"><span id="role">Graduate Actuarial Analyst @ AXA UK</span><span class="caret" aria-hidden="true"></span></p>
-<p class="hero-intro">Check out the widgets in the top-right corner, and see if you can uncover a secret link hidden somewhere on this page. Click my photo for fireworks, and pick a pet from the menu up top.</p>
+<p class="hero-intro">Check out the widgets in the top-right corner, and see if you can uncover a secret link hidden somewhere on this page. Pick a pet from the menu up top.</p>
 <div class="contact-links">
 <a href="tel:+4474401xxxxx"><span class="cl-icon" aria-hidden="true">📱</span><span class="cl-text"><small>Phone</small>+44 7440 1xxxxx</span></a>
 <a href="mailto:xxxxx@gmail.com"><span class="cl-icon" aria-hidden="true">✉️</span><span class="cl-text"><small>Email</small>xxxxx@gmail.com</span></a>
@@ -155,7 +170,7 @@ document.getElementById('greet').textContent=(h<5?'🌙 Burning the midnight oil
 // ---- bouncy name letters ----
 const nm=document.getElementById('name');nm.innerHTML=[...nm.textContent].map(c=>c===' '?' ':`<span aria-hidden="true">${c}</span>`).join('');
 // ---- typing effect ----
-(()=>{const roles=['Graduate Actuarial Analyst @ AXA UK','Maths nerd 📐','Builder of tiny games 🎮','Almighty Atomic ⚛️'],el=document.getElementById('role');if(rm)return;let i=0,j=roles[0].length,del=true;
+(()=>{const roles=['Graduate Actuarial Analyst @ AXA UK', 'Mathematics Graduate 🎓','Professional AI User 🤖','Almighty Atomic ⚛️','Too Many Ideas, Not Enough Time 💡⏳'],el=document.getElementById('role');if(rm)return;let i=0,j=roles[0].length,del=true;
 (function t(){const w=roles[i];el.textContent=w.slice(0,j);if(!del&&j===w.length){del=true;return setTimeout(t,1800)}if(del&&j===0){del=false;i=(i+1)%roles.length}j+=del?-1:1;setTimeout(t,del?30:60)})()})();
 // ---- scroll progress + reveal ----
 const bar=document.getElementById('bar');addEventListener('scroll',()=>{bar.style.width=scrollY/Math.max(1,R.scrollHeight-innerHeight)*100+'%'},{passive:true});
@@ -183,31 +198,242 @@ if(rm){c.fillStyle='#ffb703';sp.forEach(q=>{c.beginPath();c.arc(CX+Math.cos(q.a)
  P.forEach(p=>{p.l-=dt;p.px=p.x;p.py=p.y;p.vy+=p.g*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=Math.max(0,p.l/p.m);c.globalAlpha=k;c.strokeStyle=p.c;c.lineWidth=p.s*(.4+k*.6);c.beginPath();c.moveTo(p.px,p.py);c.lineTo(p.x,p.y);c.stroke()});
  c.globalAlpha=1;c.globalCompositeOperation='source-over'})(last)})();
 // ---- pets (disabled on phones) ----
-(()=>{if(matchMedia('(max-width:700px),(hover:none) and (pointer:coarse) and (max-width:900px)').matches)return;const pets=[
-{e:'👽',n:'Alien',s:['take me to your leader','beep boop','greetings, human','nice planet you have','pew pew','I come in peace','is this Earth?','probing this website…']},
-{e:'🐈',n:'Cat',s:['meow','mrrp?','pet me','nya~','feed me','purr','knocking this off the page','I was NOT chasing you']},
-{e:'🐕',n:'Dog',s:['woof!','bark!','walkies?','good human','fetch?','tail wag intensifies','who’s a good page?','squirrel?!']},
-{e:'🦊',n:'Fox',s:['ring-ding?','sneaky…','yip!','chasing you','what does the fox say?','tricksy','found you']},
-{e:'🐰',n:'Rabbit',s:['hop hop','carrot?','boing','twitch twitch','binky!','catch me if you can','nose wiggle']},
-{e:'🐼',n:'Panda',s:['bamboo?','nom nom','sleepy…','hug?','rolling over','snack time','so fluffy']},
-{e:'🦖',n:'Dino',s:['rawr!','tiny arms','extinct? no','stomp stomp','still here','meteor? what meteor','roarrr']},
-{e:'🐙',n:'Octopus',s:['blub','eight hugs','inky!','splash','three hearts','tentacle high-five','sea you later']},
-{e:'🦄',n:'Unicorn',s:['sparkle!','magic!','rainbow time','neigh','believe','glitter incoming','mythical']},
-{e:'🐉',n:'Dragon',s:['rawr 🔥','hoarding gold','fire!','toasty','smaug mode','I am the dragon','bow to me']},
-{e:'🐧',n:'Penguin',s:['waddle waddle','noot noot','slide!','fish?','cold in here','tuxedo ready','squawk']},
-{e:'🐸',n:'Frog',s:['ribbit','croak','hop!','fly snack?','lily pad?','ribbit ribbit','toad-ally cool']},
-{e:'🐵',n:'Monkey',s:['ooh ooh','banana?','ahh ahh','swinging by','monkey see…','cheeky','bananas!']},
-{e:'🦉',n:'Owl',s:['hoot','who?','whooo','wise one','night owl','stay curious','hoo goes there']},
-{e:'🐢',n:'Turtle',s:['slow and steady','…','shell yeah','taking my time','zoom (slowly)','I got here','turtle power']},
-{e:'🐝',n:'Bee',s:['bzzz','buzz buzz','honey?','pollinating','waggle dance','bee-lieve','sweet']},
-{e:'🦆',n:'Duck',s:['quack','quack quack','bread?','waddle','ducks in a row','pond?','quack attack']},
-{e:'🐻',n:'Bear',s:['grr','honey!','bear hug?','hibernating soon','roar','picnic basket?','bare necessities']},
-{e:'🦁',n:'Lion',s:['ROAR','king of the page','mane event','pride','fear me','nap time (20 hrs)','simba?']},
-{e:'🤖',n:'Robot',s:['beep','computing…','01001000 01101001','does not compute','I am not a robot','reboot?','error 404: pet not found']},
-{e:'👻',n:'Ghost',s:['boo!','woooo','spooky','I live here','haunting your cursor','phasing through','boo-tiful']},
-{e:'🦈',n:'Shark',s:['duh-dum','chomp','dun dun dun','fin-tastic','just browsing','shark week','fish?']},
-{e:'🐿️',n:'Squirrel',s:['nuts?','acorn!','zoom','squeak','stashing snacks','tail flick','found a nut']},
-{e:'🚫',n:'No pet',s:[]}];
+(()=>{
+if(matchMedia('(max-width:700px),(hover:none) and (pointer:coarse) and (max-width:900px)').matches)return;
+
+const pets=[
+{e:'👽',n:'Alien',s:[
+'take me to your mathematician',
+'your planet is rather odd',
+'beep boop, human',
+'I have seen things...',
+'we come in peace (probably)',
+'is this the internet?',
+'earthlings are fascinating',
+'requesting snacks from space'
+]},
+{e:'🐈',n:'Cat',s:[
+'you may admire me',
+'I knocked that over',
+'this is my website now',
+'feed me. immediately.',
+'you interrupted my nap',
+'I meant to do that',
+'no thoughts, just naps',
+'you are my favourite human (today)'
+]},
+{e:'🐕',n:'Dog',s:[
+'YOU CAME BACK!',
+'best day ever!',
+'throw something. please.',
+'I would die for a biscuit',
+'who is a good human?',
+'I have no idea what is happening',
+'friendship acquired',
+'WALKIES?!'
+]},
+{e:'🦊',n:'Fox',s:[
+'too clever for this page',
+'you cannot catch me',
+'just borrowing this',
+'definitely not plotting',
+'what a curious human',
+'sneaky business',
+'I know a shortcut',
+'outfoxed again'
+]},
+{e:'🐰',n:'Rabbit',s:[
+'current status: hopping',
+'carrots solve everything',
+'blink and I am gone',
+'boing boing boing',
+'too fast for you',
+'just vibing in my burrow',
+'nothing up my sleeves',
+'hopportunities everywhere'
+]},
+{e:'🐼',n:'Panda',s:[
+'bamboo is a lifestyle',
+'do not disturb. ever.',
+'currently in snack mode',
+' naps are important',
+'I am emotionally attached to bamboo',
+'round is a shape',
+'life is better lying down',
+'can someone bring snacks?'
+]},
+{e:'🦖',n:'Dino',s:[
+'extinction was a minor setback',
+'rawr means hello',
+'tiny arms, big ambitions',
+'back from the Cretaceous',
+'where did everyone go?',
+'still waiting for Jurassic Park',
+'meteor? never heard of it',
+'prehistoric and fabulous'
+]},
+{e:'🐙',n:'Octopus',s:[
+'eight arms, zero plans',
+' multitasking champion',
+'just keep swimming',
+'too many hands, not enough snacks',
+'ink happens',
+'currently overthinking',
+'underwater internet is slow',
+'tentacle business only'
+]},
+{e:'🦄',n:'Unicorn',s:[
+'normal is overrated',
+'currently sparkling',
+'believe in yourself',
+'magic is just science unexplained',
+'too fabulous to function',
+'rainbows are my natural habitat',
+'mythical but punctual',
+'ordinary? never heard of it'
+]},
+{e:'🐉',n:'Dragon',s:[
+'my treasure. your problem.',
+'fire hazard detected',
+'currently hoarding wealth',
+'kneel, tiny human',
+'do not touch the gold',
+'breathing fire since forever',
+'dragons have standards',
+'one does not simply pet a dragon'
+]},
+{e:'🐧',n:'Penguin',s:[
+'formal attire, casual attitude',
+'noot noot!',
+'ice to meet you',
+'just sliding through',
+'cold hands, warm heart',
+'fish is the answer',
+'professional waddler',
+'this is my good side'
+]},
+{e:'🐸',n:'Frog',s:[
+'it is not easy being green',
+'ribbit. profound, I know.',
+'pond life chose me',
+'just a little guy',
+'frog-shaped and fabulous',
+'one small hop for frogkind',
+'catch me in my natural habitat',
+'no thoughts, only flies'
+]},
+{e:'🐵',n:'Monkey',s:[
+'no thoughts, just bananas',
+'chaos is my speciality',
+'monkey business detected',
+'who gave me access?',
+'banana-powered intelligence',
+'just hanging around',
+'99 problems, all bananas',
+'oo oo ah ah'
+]},
+{e:'🦉',n:'Owl',s:[
+'wise beyond my bedtime',
+'whooo goes there?',
+'I know things',
+'stay curious, little human',
+' 밤 owl activities',
+'watching. always watching.',
+'knowledge is power',
+'you look like you need advice'
+]},
+{e:'🐢',n:'Turtle',s:[
+'no rush, ever',
+'arriving eventually',
+'shell yeah',
+'slow progress is still progress',
+'patience is a superpower',
+'you cannot hurry greatness',
+'loading... please wait',
+'fast is a relative concept'
+]},
+{e:'🐝',n:'Bee',s:[
+'busy bee business',
+'bee yourself',
+'honey, I am busy',
+'working on my buzzness',
+'stay sweet',
+'pollination in progress',
+'bee right back',
+'small but important'
+]},
+{e:'🦆',n:'Duck',s:[
+'quack is my first language',
+'got any bread?',
+'just winging it',
+'duck yeah!',
+'professional pond inspector',
+'why did I cross the road?',
+'quack responsibly',
+'not all those who waddle are lost'
+]},
+{e:'🐻',n:'Bear',s:[
+'currently hibernating',
+'do not poke the bear',
+'honey is a food group',
+'big hugs, bigger paws',
+'just a bear necessity',
+'picnic season is calling',
+'fluffy but dangerous',
+'looking for snacks'
+]},
+{e:'🦁',n:'Lion',s:[
+'king of this webpage',
+'my roar needs no introduction',
+'stay pawsitive',
+'currently ruling the internet',
+'respect the mane',
+'leadership comes naturally',
+'royalty has arrived',
+'long live the king'
+]},
+{e:'🤖',n:'Robot',s:[
+'calculating your next move...',
+'human behaviour: confusing',
+'01001000 01101001',
+'coffee.exe not found',
+'updating personality...',
+'ERROR: too much fun',
+'I think, therefore I compute',
+'please do not unplug me'
+]},
+{e:'👻',n:'Ghost',s:[
+'just passing through',
+'boo! got you',
+'I am a friendly haunting',
+'you cannot see me',
+'ghosting is my speciality',
+'dead tired',
+'this page is haunted',
+'boo you look nice today'
+]},
+{e:'🦈',n:'Shark',s:[
+'just keep swimming',
+'fin-ally, some attention',
+'do not test my bite',
+'sea you later',
+'currently hunting compliments',
+'big fish energy',
+'just browsing the ocean',
+'dun dun dun...'
+]},
+{e:'🐿️',n:'Squirrel',s:[
+'where did I put that acorn?',
+'important nut business',
+'too much energy',
+'currently gathering supplies',
+'look! something shiny!',
+'brain running at 100 mph',
+'this is my tree now',
+'no acorn left behind'
+]},
+{e:'🚫',n:'No pet',s:[]}
+];
 const react={'.feat':['ooh, a game!','play it!','try this one','high score?'],'.contact-links a':['say hi!','get in touch','good idea','networking!'],'.sorcery':['sparkly!','Happy Diwali ✨','photogenic','that’s Ansh'],'nav':['settings?','the menu','secret link here?'],'.quote':['dramatic','I am the Almighty Atomic']};
 const cat=document.getElementById('cat'),face=document.getElementById('catface'),say=document.getElementById('say'),btn=document.getElementById('petbtn'),menu=document.getElementById('petmenu');
 const pick=a=>a[Math.random()*a.length|0];
@@ -259,6 +485,32 @@ else{
   }
   requestAnimationFrame(f)})(0)}
 addEventListener('keydown',e=>{if(e.key==='c'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){setPet((cur+1)%(pets.length-1),true)}});
+})();
+</script>
+<script>
+// ---- speech bubble: rotating nerdy statuses ----
+(()=>{const el=document.getElementById('thought'),tx=document.getElementById('thoughtTxt');if(!el)return;
+const lines = [
+  'Solving a fifth-order nonlinear differential equation',
+  'Proving that 0.999… really does equal 1 (again)',
+  'Finding the next largest prime number',
+  'Proving another Millennium Prize Problem',
+  'Running 10,000 Monte Carlo simulations on lunch choices',
+  'Wondering whether P = NP before breakfast',
+  'Diagonalising a 50×50 matrix by hand',
+  'Taking the Fourier transform of something important',
+  'Checking whether my code converges (it does not)',
+  'Evaluating a contour integral around a pole',
+  'Applying Bayes’ theorem to predict whether it’ll rain in London',
+  'Calibrating a claims inflation model',
+  'Becoming nuclear, one proton at a time'
+];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let order=[],i=0;
+const shuffle=()=>{order=lines.map((_,k)=>k);for(let k=order.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[order[k],order[j]]=[order[j],order[k]]}};
+function show(){if(i>=order.length){const last=order[order.length-1];shuffle();if(order[0]===last)order.push(order.shift());i=0}tx.textContent=lines[order[i++]]}
+shuffle();show();
+setInterval(()=>{if(document.hidden)return;if(rm){show();return}el.classList.add('swap');setTimeout(()=>{show();el.classList.remove('swap')},350)},4500);
 })();
 </script>
 <script src="rating.js"></script>
