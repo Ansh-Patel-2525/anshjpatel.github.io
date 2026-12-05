@@ -90,20 +90,88 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 #say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.6);padding:3px 9px;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:700 .75rem var(--font);white-space:nowrap;opacity:0;transition:.2s}
 #say.on{opacity:1;transform:translateX(-50%) scale(1)}
 /* ---- speech bubble next to photo ---- */
-.thought{position:absolute;z-index:3;left:calc(100% + 6px);top:6%;width:210px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink);font:700 .82rem/1.4 var(--font);text-align:left;pointer-events:none;transition:opacity .35s,transform .35s}
-.thought::before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-.thought small{display:block;margin-bottom:3px;color:var(--accent);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase}
-.thought.swap{opacity:0;transform:translateY(6px) scale(.97)}
+
+/* ---- speech bubble next to photo ---- */
+.thought{
+  position:absolute;
+  z-index:3;
+  left:calc(100% + 10px);
+  top:10%;
+  width:190px;
+  padding:10px 12px;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  color:var(--ink);
+  font:700 .75rem/1.4 var(--font);
+  text-align:left;
+  pointer-events:none;
+  transition:opacity .35s,transform .35s;
+}
+
+.thought::before{
+  content:"";
+  position:absolute;
+  left:-7px;
+  top:26px;
+  width:12px;
+  height:12px;
+  background:var(--card);
+  border-left:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  transform:rotate(45deg);
+}
+
+.thought small{
+  display:block;
+  margin-bottom:3px;
+  color:var(--accent);
+  font-size:.62rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.thought.swap{
+  opacity:0;
+  transform:translateY(6px) scale(.97);
+}
+
+/* Mobile layout */
+@media(max-width:820px){
+  .sorcery{
+    margin-bottom:-2px;
+  }
+
+  .thought{
+    left:calc(100% + 6px);
+    top:10%;
+    width:150px;
+    padding:8px 10px;
+    font-size:.68rem;
+    text-align:left;
+  }
+
+  .thought::before{
+    left:-7px;
+    top:20px;
+  }
+}
+
+/* Very narrow phones */
+@media(max-width:380px){
+  .thought{
+    width:125px;
+    font-size:.62rem;
+    padding:7px 8px;
+  }
+}
+
 .dots{display:inline-flex;gap:3px;margin-left:5px;vertical-align:middle}
 .dots i{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:dotbounce 1.2s ease-in-out infinite}
 .dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
 @keyframes dotbounce{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
-@media(max-width:820px){
-.sorcery{margin-bottom:34px}
-.thought{left:50%;top:calc(100% + 6px);transform:translateX(-50%);width:min(260px,86vw);text-align:center}
-.thought.swap{transform:translateX(-50%) translateY(6px) scale(.97)}
-.thought::before{left:calc(50% - 6px);top:-7px;border-left:1px solid var(--line);border-top:1px solid var(--line);border-bottom:0}
-}
+
 @media(max-width:820px){.feat-grid{grid-template-columns:repeat(2,1fr)}.media-row{grid-template-columns:1fr}}
 @media(max-width:640px){.contact-links{flex-direction:column;align-items:stretch;width:100%}.footer{flex-direction:column}.nav-content{gap:6px}.seg-b{width:30px}}
 @media(max-width:420px){.feat-grid{grid-template-columns:1fr}}
@@ -491,19 +559,24 @@ addEventListener('keydown',e=>{if(e.key==='c'&&!/INPUT|TEXTAREA/.test(document.a
 // ---- speech bubble: rotating nerdy statuses ----
 (()=>{const el=document.getElementById('thought'),tx=document.getElementById('thoughtTxt');if(!el)return;
 const lines = [
-  'Solving a fifth-order nonlinear differential equation',
-  'Proving that 0.999… really does equal 1 (again)',
-  'Finding the next largest prime number',
-  'Proving another Millennium Prize Problem',
-  'Running 10,000 Monte Carlo simulations on lunch choices',
-  'Wondering whether P = NP before breakfast',
-  'Diagonalising a 50×50 matrix by hand',
-  'Taking the Fourier transform of something important',
-  'Checking whether my code converges (it does not)',
-  'Evaluating a contour integral around a pole',
-  'Applying Bayes’ theorem to predict whether it’ll rain in London',
-  'Calibrating a claims inflation model',
-  'Becoming nuclear, one proton at a time'
+  'Solving a fifth-order nonlinear PDE using spectral decomposition',
+  'Proving that 0.999… = 1 (for the 47th time)',
+  'Computing the asymptotic distribution of the next prime number',
+  'Attempting to resolve an unsolved Millennium Prize Problem',
+  'Running 10,000 Monte Carlo simulations to optimise lunch allocation',
+  'Investigating the computational complexity of P versus NP before breakfast',
+  'Performing an eigenvalue decomposition on a 50×50 matrix by hand',
+  'Applying multidimensional Fourier analysis to something unnecessarily complicated',
+  'Debugging a numerical optimisation algorithm that refuses to converge',
+  'Evaluating a complex contour integral using the residue theorem',
+  'Constructing a Bayesian inference model to forecast London rainfall',
+  'Calibrating a stochastic claims inflation and reserving model',
+  'Optimising nuclear fusion, one proton at a time',
+  'Training a neural network to approximate solutions to nonlinear differential equations',
+  'Implementing a high-dimensional stochastic gradient descent algorithm',
+  'Modelling chaotic dynamical systems using Lyapunov exponents',
+  'Running a principal component analysis on an unnecessarily large dataset',
+  'Deriving a closed-form solution to a problem that probably has none'
 ];
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let order=[],i=0;
