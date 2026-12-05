@@ -170,7 +170,7 @@ document.getElementById('greet').textContent=(h<5?'🌙 Burning the midnight oil
 // ---- bouncy name letters ----
 const nm=document.getElementById('name');nm.innerHTML=[...nm.textContent].map(c=>c===' '?' ':`<span aria-hidden="true">${c}</span>`).join('');
 // ---- typing effect ----
-(()=>{const roles=['Graduate Actuarial Analyst @ AXA UK', 'Mathematics Graduate 🎓','Professional AI User 🤖','Almighty Atomic ⚛️','Too Many Ideas, Not Enough Time 💡⏳'],el=document.getElementById('role');if(rm)return;let i=0,j=roles[0].length,del=true;
+(()=>{const roles=['Graduate Actuarial Analyst @ AXA UK', 'Mathematics Graduate 🎓','Professional AI User 🤖 (lol)','I am the Almighty Atomic ⚛️','I AM BATMAN!'],el=document.getElementById('role');if(rm)return;let i=0,j=roles[0].length,del=true;
 (function t(){const w=roles[i];el.textContent=w.slice(0,j);if(!del&&j===w.length){del=true;return setTimeout(t,1800)}if(del&&j===0){del=false;i=(i+1)%roles.length}j+=del?-1:1;setTimeout(t,del?30:60)})()})();
 // ---- scroll progress + reveal ----
 const bar=document.getElementById('bar');addEventListener('scroll',()=>{bar.style.width=scrollY/Math.max(1,R.scrollHeight-innerHeight)*100+'%'},{passive:true});
