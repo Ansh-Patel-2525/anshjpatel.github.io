@@ -464,7 +464,7 @@ sw.onclick=()=>{avoid=!avoid;try{localStorage.setItem('petavoid2',avoid?'1':'0')
 function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}
 btn.onclick=e=>{e.stopPropagation();const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',o)};
 menu.onclick=e=>e.stopPropagation();addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'){close();btn.focus()}});
-let start=pets.findIndex(p=>p.n===saved);if(start<0)start=Math.random()*(pets.length-1)|0;setPet(start,false);
+let start=pets.length-1;setPet(start,false);
 setTimeout(()=>{if(!cat.hidden)talk(pick(pets[cur].s))},1000);
 // ---- keep out of cards / header ----
 const SEL='nav,.card,.video-wrap,.quote,.contact-links a,.sorcery,.footer,#petmenu:not([hidden])',M=14;
