@@ -144,7 +144,7 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 </ul>
 </div></nav>
 <header class="hero"><div class="hero-inner">
-<div class="sorcery" id="sorcery" role="button" tabindex="0" aria-label="Light the sparklers"><canvas id="sp" width="720" height="720" aria-hidden="true"></canvas><img src="GradPic.jpg" alt="Ansh Patel" class="portrait"><div class="thought" id="thought" aria-hidden="true"><small>currently</small><span id="thoughtTxt"></span><span class="dots"><i></i><i></i><i></i></span></div></div>
+<div class="sorcery" id="sorcery" role="button" tabindex="0" aria-label="Change the matrix colour"><canvas id="sp" width="720" height="720" aria-hidden="true"></canvas><img src="GradPic.jpg" alt="Ansh Patel" class="portrait"><div class="thought" id="thought" aria-hidden="true"><small>currently</small><span id="thoughtTxt"></span><span class="dots"><i></i><i></i><i></i></span></div></div>
 <p class="eyebrow" id="greet">👋 Hey, I'm</p>
 <h1 class="hero-title" id="name" aria-label="Ansh Patel">Ansh Patel</h1>
 <p class="subtitle"><span id="role">Graduate Actuarial Analyst @ AXA UK</span><span class="caret" aria-hidden="true"></span></p>
@@ -186,33 +186,71 @@ document.getElementById('greet').textContent=(h<5?'🌙 Burning the midnight oil
 // ---- bouncy name letters ----
 const nm=document.getElementById('name');nm.innerHTML=[...nm.textContent].map(c=>c===' '?' ':`<span aria-hidden="true">${c}</span>`).join('');
 // ---- typing effect ----
-(()=>{const roles=['Graduate Actuarial Analyst @ AXA UK', 'Mathematics Graduate 🎓','Professional AI User 🤖 (lol)','I am the Almighty Atomic ⚛️','I AM BATMAN!'],el=document.getElementById('role');if(rm)return;let i=0,j=roles[0].length,del=true;
+(()=>{const roles=['Graduate Actuarial Analyst @ AXA UK', 'Mathematics Graduate 🎓','I am the Almighty Atomic.'],el=document.getElementById('role');if(rm)return;let i=0,j=roles[0].length,del=true;
 (function t(){const w=roles[i];el.textContent=w.slice(0,j);if(!del&&j===w.length){del=true;return setTimeout(t,1800)}if(del&&j===0){del=false;i=(i+1)%roles.length}j+=del?-1:1;setTimeout(t,del?30:60)})()})();
 // ---- scroll progress + reveal ----
 const bar=document.getElementById('bar');addEventListener('scroll',()=>{bar.style.width=scrollY/Math.max(1,R.scrollHeight-innerHeight)*100+'%'},{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(n=>io.observe(n));
 // ---- 3D tilt on widget cards ----
 document.querySelectorAll('.feat').forEach(c=>{c.addEventListener('pointermove',e=>{if(rm)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
-// ---- diwali sparklers around the photo ----
-(()=>{const sc=document.getElementById('sorcery'),cv=document.getElementById('sp'),c=cv.getContext('2d'),S=720,K=S/2,CX=K,CY=K,Rr=212;
-const pal=['#ffd23f','#ffb703','#ff8a3d','#ff5d8f','#ffffff'];let P=[],vis=true,last=performance.now(),pop=last+2500;
-const sp=[{a:0,w:2.1,c:'#ffd23f'},{a:2.1,w:-1.5,c:'#ff8a3d'},{a:4.2,w:1.0,c:'#ff5d8f'}];
-function add(x,y,vx,vy,life,sz,col,g){P.push({x,y,px:x,py:y,vx,vy,l:life,m:life,s:sz,c:col,g})}
-function burst(ang,n,pow){const x=CX+Math.cos(ang)*Rr,y=CY+Math.sin(ang)*Rr;for(let i=0;i<n;i++){const t=Math.random()*6.283,v=(.4+Math.random())*pow;add(x,y,Math.cos(t)*v,Math.sin(t)*v,.9+Math.random()*.7,2+Math.random()*2.4,pal[i%5],140)}}
-const cast=()=>{if(rm)return;for(let i=0;i<8;i++)burst(i*.785+Math.random()*.4,26,230)};
-sc.onclick=cast;sc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cast()}};
+// ---- matrix rain round the photo (click = next colour, language auto-rotates) ----
+(()=>{
+const AUTO_LANG=true,LANG_EVERY=3000;   // set AUTO_LANG=false to stay on one language (change START_LANG below)
+const START_LANG=0;                       // 0 = Binary, 1 = English, 2 = Chinese ... (order of LANGS)
+const sc=document.getElementById('sorcery'),cv=document.getElementById('sp'),c=cv.getContext('2d'),S=720,CX=360,CY=360,IN=190,OUT=345,BOT=610,GAP=22,TAU=Math.PI*2;
+const LANGS=[
+['Binary','01'],
+['English','ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'],
+['Chinese','的一是不了人我在有他这中大来上国个到说们为子和你地出道也时年得就那要下以会可对生能而于着'],
+['Greek','αβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΞΠΣΦΨΩ'],
+['Russian','абвгдежзийклмнопрстуфхцчшщыэюяЖЩЯ'],
+['Korean','가나다라마바사아자차카타파하고노도로모보소오조초코토포호구누두루무부수우주'],
+['Hebrew','אבגדהוזחטיכלמנסעפצקרשת'],
+['Runes','ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ'],
+['Maths','∑∫∂√∞π∆∇≈≠≤≥±×÷∈∀∃λμσΩ0123456789'],
+['Hex','0123456789ABCDEF']
+];
+// d = [tail, head, glow] on dark theme, l = [tail, head] on light theme
+const COLS=[
+{n:'Matrix green',d:['#3dff88','#eafff2','#16ff6e'],l:['#0f9d58','#064e2b']},
+{n:'Dark purple',d:['#9333ea','#f3e8ff','#7e22ce'],l:['#6d28d9','#3b0764']},
+{n:'Deep blue',d:['#2f6bff','#dbe7ff','#1d4ed8'],l:['#1d4ed8','#172554']},
+{n:'Crimson',d:['#ef2b3d','#ffe4e6','#be123c'],l:['#be123c','#4c0519']},
+{n:'Ember',d:['#ff7a1a','#ffedd5','#ea580c'],l:['#c2410c','#431407']},
+{n:'Teal',d:['#14c8b4','#ccfbf1','#0d9488'],l:['#0f766e','#042f2e']},
+{n:'Magenta',d:['#e040fb','#fae8ff','#a21caf'],l:['#a21caf','#4a044e']},
+{n:'Ghost',d:['#aab4c8','#ffffff','#64748b'],l:['#475569','#0f172a']},
+{n:'Rainbow'}
+];
+let ci=0,li=Math.min(START_LANG,LANGS.length-1);
+try{ci=Math.min(+localStorage.getItem('mxc')||0,COLS.length-1)}catch(e){}
+let set=[...LANGS[li][1]];
+const rc=()=>set[Math.random()*set.length|0];
+const cols=Array.from({length:Math.floor(S/GAP)},(_,i)=>({x:i*GAP+GAP/2,y:Math.random()*S,v:70+Math.random()*130,g:Array.from({length:12},rc),t:0,rf:0}));
+let vis=true,last=performance.now(),boost=0,langT=last;
+const label=()=>{sc.title=COLS[ci].n+' · '+LANGS[li][0]+' (click for the next colour)'};
+label();
+function nextLang(){li=(li+1)%LANGS.length;set=[...LANGS[li][1]];cols.forEach(q=>{q.rf=Math.random()*.9+.05});label()}
+function nextColour(){ci=(ci+1)%COLS.length;try{localStorage.setItem('mxc',ci)}catch(e){}label();if(!rm)boost=1.2;else draw(0,0)}
+sc.onclick=nextColour;sc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextColour()}};
 new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(sc);
-if(rm){c.fillStyle='#ffb703';sp.forEach(q=>{c.beginPath();c.arc(CX+Math.cos(q.a)*Rr,CY+Math.sin(q.a)*Rr,6,0,7);c.fill()});return}
-(function f(now){requestAnimationFrame(f);if(!vis||document.hidden){last=now;return}
- const dt=Math.min(.05,(now-last)/1000);last=now;const dark=R.dataset.theme==='dark';
- c.clearRect(0,0,S,S);c.globalCompositeOperation=dark?'lighter':'source-over';c.lineCap='round';
- sp.forEach(q=>{q.a+=q.w*dt;const x=CX+Math.cos(q.a)*Rr,y=CY+Math.sin(q.a)*Rr,tg=q.a+(q.w>0?1.57:-1.57);
-  for(let i=0;i<5;i++){const t=Math.random()*6.283,v=40+Math.random()*190;add(x,y,Math.cos(t)*v+Math.cos(tg)*Math.abs(q.w)*-30,Math.sin(t)*v+Math.sin(tg)*Math.abs(q.w)*-30,.35+Math.random()*.55,1.4+Math.random()*2,Math.random()<.35?'#ffffff':q.c,260)}
-  c.shadowBlur=22;c.shadowColor=q.c;c.fillStyle='#fff';c.beginPath();c.arc(x,y,6.5,0,7);c.fill();c.shadowBlur=0});
- if(now>pop){burst(Math.random()*6.283,16,150);pop=now+3500+Math.random()*3500}
- P=P.filter(p=>p.l>0);
- P.forEach(p=>{p.l-=dt;p.px=p.x;p.py=p.y;p.vy+=p.g*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=Math.max(0,p.l/p.m);c.globalAlpha=k;c.strokeStyle=p.c;c.lineWidth=p.s*(.4+k*.6);c.beginPath();c.moveTo(p.px,p.py);c.lineTo(p.x,p.y);c.stroke()});
- c.globalAlpha=1;c.globalCompositeOperation='source-over'})(last)})();
+function draw(dt,now){
+ const dark=R.dataset.theme==='dark',P=COLS[ci],rb=!P.d,pal=rb?null:(dark?P.d:P.l);
+ c.clearRect(0,0,S,S);c.save();c.beginPath();c.arc(CX,CY,OUT,0,TAU);c.arc(CX,CY,IN,0,TAU,true);c.clip();
+ c.font='700 20px "Courier New",monospace';c.textAlign='center';c.textBaseline='middle';
+ if(dark&&!rb){c.shadowBlur=8;c.shadowColor=P.d[2]}
+ const sp=1+boost*3;
+ cols.forEach(q=>{
+  if(q.rf>0){q.rf-=dt;if(q.rf<=0)q.g=q.g.map(rc)}
+  q.y+=q.v*sp*dt;q.t+=dt;if(q.t>.12){q.t=0;q.g[Math.random()*q.g.length|0]=rc()}
+  if(q.y-q.g.length*GAP>S){q.y=-Math.random()*200;q.v=70+Math.random()*130}
+  let body,head;
+  if(rb){const h=(q.x/S*360+now/18)%360;body=`hsl(${h},${dark?100:85}%,${dark?58:38}%)`;head=`hsl(${h},${dark?100:90}%,${dark?92:18}%)`;if(dark){c.shadowBlur=8;c.shadowColor=body}}
+  else{body=pal[0];head=pal[1]}
+  for(let k=0;k<q.g.length;k++){const y=q.y-k*GAP,d=Math.hypot(q.x-CX,y-CY),edge=Math.max(0,Math.min(1,(d-IN)/30,(OUT-d)/30,(BOT-y)/50));if(edge<=0)continue;c.globalAlpha=edge*(1-k/q.g.length);c.fillStyle=k?body:head;c.fillText(q.g[k],q.x,y)}});
+ c.restore();c.globalAlpha=1;c.shadowBlur=0;boost=Math.max(0,boost-dt)}
+if(rm){draw(0,0);return}
+(function f(now){requestAnimationFrame(f);if(!vis||document.hidden){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;if(AUTO_LANG&&now-langT>LANG_EVERY){langT=now;nextLang()}draw(dt,now)})(last)})();
 // ---- pets (disabled on phones) ----
 (()=>{
 if(matchMedia('(max-width:700px),(hover:none) and (pointer:coarse) and (max-width:900px)').matches)return;
