@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://anshjpatel.com/">
 <meta property="og:site_name" content="Ansh Patel">
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
+<link rel="icon" type="image/png" href="favicon1.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
@@ -36,6 +36,7 @@ nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,
 .nav-content{width:min(1120px,calc(100% - 32px));min-height:64px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
 .logo:hover{transform:rotate(-10deg) scale(1.1)}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 nav ul{display:flex;align-items:center;gap:10px;margin:0;padding:0;list-style:none}
 nav ul>li>a{display:inline-block;padding:9px 16px;border-radius:12px;background:var(--soft);color:var(--accent);font-weight:700;font-size:.9rem;text-decoration:none;transition:transform .15s}
 nav ul>li>a:hover{transform:translateY(-2px)}
@@ -53,7 +54,6 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 .petwrap{position:relative}
 #petmenu{position:absolute;right:0;top:calc(100% + 14px);width:min(320px,calc(100vw - 24px));max-height:min(420px,70vh);overflow:auto;padding:8px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;z-index:120}
 #petmenu[hidden]{display:none}
-.pet-switch{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:10px 12px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font:700 .78rem var(--font);cursor:pointer;text-align:left}.pet-switch b{margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--line);font-size:.7rem}.pet-switch[aria-checked=true] b{background:var(--accent);color:#fff}
 .pet-o{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:700 .68rem var(--font);cursor:pointer}
 .pet-o span{font-size:1.7rem;line-height:1.2}
 .pet-o:hover{background:var(--soft)}.pet-o[aria-checked=true]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--accent)}
@@ -131,7 +131,7 @@ nav ul>li>button:not(.seg-b){padding:9px 16px;border-radius:12px;border:0;backgr
 <div id="bar"></div>
 <div id="cat" aria-hidden="true" hidden><span id="say"></span><b id="catface">🐈</b></div>
 <nav aria-label="Main navigation"><div class="nav-content">
-<a href="private.html" class="logo" aria-label="AP Private Space">AP</a>
+<a href="private.html" class="logo" aria-label="AP Private Space"><img src="favicon.jpeg" alt="AP"></a>
 <ul>
 <!-- terminal.js adds the "Terminal ⌨️" button here automatically -->
 <li><div class="seg" role="group" aria-label="Colour theme">
@@ -450,54 +450,36 @@ const pets=[
 ]},
 {e:'🚫',n:'No pet',s:[]}
 ];
-const react={'.feat':['ooh, a game!','play it!','try this one','high score?'],'.contact-links a':['say hi!','get in touch','good idea','networking!'],'.sorcery':['sparkly!','Happy Diwali ✨','photogenic','that’s Ansh'],'nav':['settings?','the menu','secret link here?'],'.quote':['dramatic','I am the Almighty Atomic']};
+
 const cat=document.getElementById('cat'),face=document.getElementById('catface'),say=document.getElementById('say'),btn=document.getElementById('petbtn'),menu=document.getElementById('petmenu');
 const pick=a=>a[Math.random()*a.length|0];
-let cur=-1,saved=null,avoid=false;try{saved=localStorage.getItem('pet');avoid=localStorage.getItem('petavoid2')==='1'}catch(e){}
-let tx=innerWidth*.7,ty=innerHeight*.6,x=-80,y=innerHeight*.6,idle=0,dir=1,lastMsg=0,tmr,boxes=[];
+let cur=-1;
+let tx=innerWidth*.7,ty=innerHeight*.6,x=-80,y=innerHeight*.6,idle=0,dir=1,lastMsg=0,tmr;
 function talk(t){say.textContent=t;say.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>say.classList.remove('on'),1700)}
 function setPet(i,hi){cur=i;const p=pets[i];btn.textContent=p.e;face.textContent=p.e;cat.hidden=!p.s.length;menu.querySelectorAll('.pet-o').forEach((o,j)=>o.setAttribute('aria-checked',j===i));try{localStorage.setItem('pet',p.n)}catch(e){}if(hi&&p.s.length){talk(pick(p.s))}}
 pets.forEach((p,i)=>{const b=document.createElement('button');b.className='pet-o';b.setAttribute('role','menuitemradio');b.innerHTML=`<span aria-hidden="true">${p.e}</span>${p.n}`;b.onclick=()=>{setPet(i,true);close()};menu.appendChild(b)});
-const sw=document.createElement('button');sw.className='pet-switch';sw.setAttribute('role','menuitemcheckbox');
-function paintSw(){sw.setAttribute('aria-checked',avoid);sw.innerHTML='<span aria-hidden="true">🚧</span>Keep pets out of cards &amp; header<b>'+(avoid?'ON':'OFF')+'</b>'}
-sw.onclick=()=>{avoid=!avoid;try{localStorage.setItem('petavoid2',avoid?'1':'0')}catch(e){}paintSw();talk(avoid?'staying outside':'coming in!')};paintSw();menu.prepend(sw);
 function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false')}
 btn.onclick=e=>{e.stopPropagation();const o=menu.hidden;menu.hidden=!o;btn.setAttribute('aria-expanded',o)};
 menu.onclick=e=>e.stopPropagation();addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape'){close();btn.focus()}});
 let start=pets.length-1;setPet(start,false);
 setTimeout(()=>{if(!cat.hidden)talk(pick(pets[cur].s))},1000);
-// ---- keep out of cards / header ----
-const SEL='nav,.card,.video-wrap,.quote,.contact-links a,.sorcery,.footer,#petmenu:not([hidden])',M=14;
-function refresh(){boxes=[...document.querySelectorAll(SEL)].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.bottom>-60&&r.top<innerHeight+60).map(r=>({l:r.left-M,r:r.right+M,t:r.top-M,b:r.bottom+M}))}
-const hit=(px,py)=>boxes.find(q=>px>q.l&&px<q.r&&py>q.t&&py<q.b);
-function exit(px,py,q){const d=[[px-q.l,q.l-1,py],[q.r-px,q.r+1,py],[py-q.t,px,q.t-1],[q.b-py,px,q.b+1]].sort((a,b)=>a[0]-b[0])[0];return d[0]===px-q.l||d[0]===q.r-px?[d[1],d[2]]:[d[1],d[2]]}
 if(rm){cat.style.transform=`translate(${innerWidth-80}px,${innerHeight-80}px)`}
 else{
  const track=(cx,cy)=>{tx=cx;ty=cy;idle=0};const opt={capture:true,passive:true};
  addEventListener('pointermove',e=>track(e.clientX,e.clientY),opt);addEventListener('mousemove',e=>track(e.clientX,e.clientY),opt);
  addEventListener('pointerdown',e=>track(e.clientX,e.clientY),opt);addEventListener('touchmove',e=>{const t=e.touches[0];if(t)track(t.clientX,t.clientY)},opt);
- let n=0;addEventListener('pointerover',e=>{if(cat.hidden||performance.now()-lastMsg<4000)return;for(const k in react){if(e.target.closest&&e.target.closest(k)){talk(pick(react[k]));lastMsg=performance.now();return}}},{passive:true});
  setInterval(()=>{if(!cat.hidden&&!say.classList.contains('on')&&performance.now()-lastMsg>9000){talk(pick(pets[cur].s));lastMsg=performance.now()}},14000);
  (function f(now){
   if(!cat.hidden){
-   if(avoid&&(n++%3===0))refresh();
-   let gx=tx+(x<tx?-52:52),gy=ty-8;
-   if(avoid){let q=hit(tx,ty)||hit(gx,gy);if(q){[gx,gy]=exit(gx,gy,q)}
-    for(let i=0;i<3;i++){const h=hit(x,y);if(!h)break;[x,y]=exit(x,y,h)}}
+   const gx=tx+(x<tx?-52:52),gy=ty-8;
    const dx=gx-x,dy=gy-y,d=Math.hypot(dx,dy);let moved=false;
-   if(d>6){const sp=Math.min(14,.075*d+1.2),nx=x+dx/d*sp,ny=y+dy/d*sp;
-    if(!avoid||!hit(nx,ny)){x=nx;y=ny;moved=true}
-    else if(!hit(nx,y)&&Math.abs(dx)>2){x=nx;moved=true}
-    else if(!hit(x,ny)&&Math.abs(dy)>2){y=ny;moved=true}
-    else{const q=hit(nx,ny)||hit(x,y),up=q?(y-q.t<q.b-y):false,sy=up?-sp:sp;if(!hit(x,y+sy)){y+=sy;moved=true}}
-    if(moved&&Math.abs(dx)>4)dir=dx>0?1:-1;if(moved)idle=0;else idle++}
+   if(d>6){const sp=Math.min(14,.075*d+1.2);x+=dx/d*sp;y+=dy/d*sp;moved=true;if(Math.abs(dx)>4)dir=dx>0?1:-1;idle=0}
    else idle++;
    x=Math.max(0,Math.min(innerWidth,x));y=Math.max(10,Math.min(innerHeight-10,y));
    const run=d>40&&moved,bob=run?Math.sin(now/70)*4:0;
    face.style.transform=`scaleX(${-dir}) rotate(${run?Math.sin(now/90)*6:0}deg)`;
    cat.style.transform=`translate(${x-20}px,${y-20+bob}px)`;
    if(idle===40&&now-lastMsg>2500){talk(pick(pets[cur].s));lastMsg=now}
-   if(idle>300&&!say.classList.contains('on'))talk('zzz…');
   }
   requestAnimationFrame(f)})(0)}
 addEventListener('keydown',e=>{if(e.key==='c'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){setPet((cur+1)%(pets.length-1),true)}});
